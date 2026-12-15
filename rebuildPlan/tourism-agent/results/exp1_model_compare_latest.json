@@ -1,0 +1,65 @@
+{
+  "exp": "exp1_model_compare",
+  "meta": {
+    "run_id": "20261207_214851_ca0845",
+    "time": "2026-12-07 21:48:51",
+    "model": "qwen-plus",
+    "is_live": true,
+    "event_protocol": "v1",
+    "rule_version": "rule-v2",
+    "prompt_version": "v1",
+    "python": "3.11.18"
+  },
+  "summary": {
+    "n_gold": 10,
+    "models": [
+      "rule-v2",
+      "qwen-plus",
+      "deepseek-flash",
+      "qwen3.7-plus"
+    ]
+  },
+  "rows": [
+    {
+      "model": "rule-v2",
+      "kind": "rule",
+      "aspect_P": 0.833,
+      "aspect_R": 0.769,
+      "aspect_F1": 0.8,
+      "sentiment_acc": 0.9,
+      "evidence_hit": 1.0,
+      "overall_acc": 0.5
+    },
+    {
+      "model": "qwen-plus",
+      "kind": "llm",
+      "aspect_P": 0.923,
+      "aspect_R": 0.923,
+      "aspect_F1": 0.923,
+      "sentiment_acc": 1.0,
+      "evidence_hit": 1.0,
+      "overall_acc": 0.9
+    },
+    {
+      "model": "deepseek-flash",
+      "kind": "llm",
+      "aspect_P": 0.857,
+      "aspect_R": 0.923,
+      "aspect_F1": 0.889,
+      "sentiment_acc": 1.0,
+      "evidence_hit": 1.0,
+      "overall_acc": 1.0
+    },
+    {
+      "model": "qwen3.7-plus",
+      "kind": "llm",
+      "aspect_P": 0.8,
+      "aspect_R": 0.923,
+      "aspect_F1": 0.857,
+      "sentiment_acc": 1.0,
+      "evidence_hit": 1.0,
+      "overall_acc": 0.9
+    }
+  ],
+  "extra": {}
+}

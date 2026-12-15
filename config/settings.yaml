@@ -1,0 +1,68 @@
+# 全局运行配置。所有路径相对于项目根目录。
+project:
+  name: "云南文旅数据采集与分析平台"
+  city: "云南"
+  timezone: "Asia/Shanghai"
+
+paths:
+  raw_dir: "data/raw"
+  processed_dir: "data/processed"
+  agg_dir: "data/processed/agg"
+  db_path: "data/kunming.db"
+  manifest_dir: "data/manifests"
+  checkpoint_dir: "data/checkpoints"
+  log_dir: "logs"
+
+crawl:
+  # 默认不联网。只有显式传 --live 才会真正发请求。
+  allow_network: false
+  default_limit: 20
+  max_pages_per_source: 20
+  request_timeout: 15
+  max_retries: 3
+  backoff_base: 1.5
+  backoff_jitter: 0.4
+  respect_robots: true
+  # 每个域名每秒允许的请求数
+  rate_limit_per_host: 0.5
+  user_agent_rotate: true
+  checkpoint_every: 50
+
+process:
+  min_text_len: 6
+  max_text_len: 2000
+  simhash_bits: 64
+  simhash_threshold: 3
+  jaccard_threshold: 0.86
+  tfidf_max_features: 3000
+  kmeans_k: 5
+  kmeans_max_iter: 200
+  kmeans_tol: 1.0e-4
+  # 超过该样本量时按固定种子抽样子集训练聚类，控制内存
+  kmeans_sample_cap: 12000
+  random_seed: 20261023
+
+security:
+  jwt_algorithm: "HS256"
+  jwt_expire_minutes: 15
+  key_env: "KUNMING_SECRET_KEY"
+  # 自签证书落盘位置（首次启动自动生成，后续复用）
+  tls_cert_dir: "data/certs"
+  # 演示环境允许回落到固定密钥，生产必须走环境变量
+  allow_dev_fallback_key: true
+  encrypt_fields:
+    - "user_id"
+    - "user_nick"
+    - "ip_location"
+
+web:
+  host: "127.0.0.1"
+  port: 8000
+  # 默认 HTTP 便于课堂访问（不弹证书警告）；要演示加密传输时改 true 或命令行加 --tls
+  tls: false
+  page_size: 30
+
+demo:
+  host: "127.0.0.1"
+  port: 8100
+  tls: false

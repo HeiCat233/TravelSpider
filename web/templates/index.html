@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}总览 · {{ project_name }}{% endblock %}
+{% block content %}
+<section class="cards" id="kpi-cards">
+  <div class="card"><span class="label">笔记总数</span><b id="kpi-total">-</b></div>
+  <div class="card"><span class="label">覆盖景点</span><b id="kpi-poi">-</b></div>
+  <div class="card"><span class="label">平均字数</span><b id="kpi-len">-</b></div>
+  <div class="card"><span class="label">正面占比</span><b id="kpi-positive">-</b></div>
+</section>
+
+<section class="grid-2">
+  <div class="panel">
+    <h3>品类构成</h3>
+    <div id="chart-category" class="chart"></div>
+  </div>
+  <div class="panel">
+    <h3>内容长度分布</h3>
+    <div id="chart-length" class="chart"></div>
+  </div>
+</section>
+
+<section class="grid-2">
+  <div class="panel">
+    <h3>月度发布量</h3>
+    <div id="chart-monthly" class="chart"></div>
+  </div>
+  <div class="panel">
+    <h3>客源地 Top 12</h3>
+    <div id="chart-district" class="chart"></div>
+  </div>
+</section>
+
+<section class="panel">
+  <h3>关键词 Top 30</h3>
+  <div id="chart-keywords" class="chart tall"></div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/overview.js') }}"></script>
+{% endblock %}

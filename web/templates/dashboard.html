@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+{% block title %}数据大屏 · {{ project_name }}{% endblock %}
+{% block content %}
+<section class="cards kpi-8" id="dash-kpis">
+  <div class="card"><span class="label">原始采集</span><b id="k-dash-raw">-</b></div>
+  <div class="card"><span class="label">清洗入库</span><b id="k-dash-clean">-</b></div>
+  <div class="card"><span class="label">标准 POI</span><b id="k-dash-poi">-</b></div>
+  <div class="card"><span class="label">平均字数</span><b id="k-dash-rating">-</b></div>
+  <div class="card"><span class="label">正面占比</span><b id="k-dash-pos">-</b></div>
+  <div class="card"><span class="label">中性占比</span><b id="k-dash-neu">-</b></div>
+  <div class="card"><span class="label">负面占比</span><b id="k-dash-neg">-</b></div>
+  <div class="card"><span class="label">去重率</span><b id="k-dash-dedup">-</b></div>
+</section>
+
+<section class="grid-3">
+  <div class="panel">
+    <h3>清洗漏斗</h3>
+    <div id="d-funnel" class="chart"></div>
+  </div>
+  <div class="panel">
+    <h3>内容长度分布</h3>
+    <div id="d-rating" class="chart"></div>
+  </div>
+  <div class="panel">
+    <h3>来源构成</h3>
+    <div id="d-source" class="chart"></div>
+  </div>
+</section>
+
+<section class="grid-3">
+  <div class="panel">
+    <h3>品类构成</h3>
+    <div id="d-category" class="chart"></div>
+  </div>
+  <div class="panel">
+    <h3>月度发布量趋势</h3>
+    <div id="d-monthly" class="chart"></div>
+  </div>
+  <div class="panel">
+    <h3>客源地 Top 12</h3>
+    <div id="d-district" class="chart"></div>
+  </div>
+</section>
+
+<section class="grid-3">
+  <div class="panel">
+    <h3>情感三分类占比</h3>
+    <div id="d-senti-pie" class="chart"></div>
+  </div>
+  <div class="panel">
+    <h3>月度情感构成与负面率</h3>
+    <div id="d-senti-month" class="chart"></div>
+  </div>
+  <div class="panel">
+    <h3>景点提及 Top 12 情感构成</h3>
+    <div id="d-senti-poi" class="chart"></div>
+  </div>
+</section>
+
+<section class="grid-3">
+  <div class="panel">
+    <h3>TF-IDF 关键词 Top 30</h3>
+    <div id="d-keywords" class="chart tall"></div>
+  </div>
+  <div class="panel">
+    <h3>关键词词云</h3>
+    <div id="d-wordcloud" class="wordcloud"></div>
+  </div>
+  <div class="panel">
+    <h3>K-Means 主题簇规模与代表词</h3>
+    <div id="d-clusters" class="chart"></div>
+  </div>
+</section>
+
+<section class="grid-2">
+  <div class="panel">
+    <h3>TF-IDF 向量 PCA 降维散点（按主题簇着色）</h3>
+    <div id="d-pca" class="chart tall"></div>
+  </div>
+  <div class="panel">
+    <h3>POI 共现网络（边宽 = 共现次数，标注 lift）</h3>
+    <div id="d-cooccur" class="chart tall"></div>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+{% endblock %}

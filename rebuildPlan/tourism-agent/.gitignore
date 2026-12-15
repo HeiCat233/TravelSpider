@@ -1,0 +1,10 @@
+.env
+cache/
+__pycache__/
+*.pyc
+.env.*
+!.env.example
+.pytest_cache/
+.venv/
+*.bak
+agent_demo/

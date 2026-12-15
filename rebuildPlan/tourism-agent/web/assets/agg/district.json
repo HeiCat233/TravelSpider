@@ -1,0 +1,249 @@
+{
+  "rows": [
+    {
+      "district": "未知",
+      "count": 622,
+      "avg_rating": null
+    },
+    {
+      "district": "广东",
+      "count": 441,
+      "avg_rating": null
+    },
+    {
+      "district": "浙江",
+      "count": 229,
+      "avg_rating": null
+    },
+    {
+      "district": "美国",
+      "count": 207,
+      "avg_rating": null
+    },
+    {
+      "district": "福建",
+      "count": 155,
+      "avg_rating": null
+    },
+    {
+      "district": "四川",
+      "count": 148,
+      "avg_rating": null
+    },
+    {
+      "district": "北京",
+      "count": 147,
+      "avg_rating": null
+    },
+    {
+      "district": "上海",
+      "count": 137,
+      "avg_rating": null
+    },
+    {
+      "district": "江苏",
+      "count": 127,
+      "avg_rating": null
+    },
+    {
+      "district": "山东",
+      "count": 102,
+      "avg_rating": null
+    },
+    {
+      "district": "湖南",
+      "count": 100,
+      "avg_rating": null
+    },
+    {
+      "district": "湖北",
+      "count": 65,
+      "avg_rating": null
+    },
+    {
+      "district": "辽宁",
+      "count": 57,
+      "avg_rating": null
+    },
+    {
+      "district": "重庆",
+      "count": 56,
+      "avg_rating": null
+    },
+    {
+      "district": "河南",
+      "count": 55,
+      "avg_rating": null
+    },
+    {
+      "district": "马来西亚",
+      "count": 52,
+      "avg_rating": null
+    },
+    {
+      "district": "广西",
+      "count": 51,
+      "avg_rating": null
+    },
+    {
+      "district": "吉林",
+      "count": 43,
+      "avg_rating": null
+    },
+    {
+      "district": "陕西",
+      "count": 42,
+      "avg_rating": null
+    },
+    {
+      "district": "江西",
+      "count": 37,
+      "avg_rating": null
+    },
+    {
+      "district": "河北",
+      "count": 36,
+      "avg_rating": null
+    },
+    {
+      "district": "云南",
+      "count": 36,
+      "avg_rating": null
+    },
+    {
+      "district": "安徽",
+      "count": 33,
+      "avg_rating": null
+    },
+    {
+      "district": "贵州",
+      "count": 26,
+      "avg_rating": null
+    },
+    {
+      "district": "澳大利亚",
+      "count": 25,
+      "avg_rating": null
+    },
+    {
+      "district": "加拿大",
+      "count": 22,
+      "avg_rating": null
+    },
+    {
+      "district": "新疆",
+      "count": 22,
+      "avg_rating": null
+    },
+    {
+      "district": "天津",
+      "count": 19,
+      "avg_rating": null
+    },
+    {
+      "district": "黑龙江",
+      "count": 19,
+      "avg_rating": null
+    },
+    {
+      "district": "英国",
+      "count": 18,
+      "avg_rating": null
+    },
+    {
+      "district": "山西",
+      "count": 16,
+      "avg_rating": null
+    },
+    {
+      "district": "海南",
+      "count": 15,
+      "avg_rating": null
+    },
+    {
+      "district": "日本",
+      "count": 14,
+      "avg_rating": null
+    },
+    {
+      "district": "内蒙古",
+      "count": 14,
+      "avg_rating": null
+    },
+    {
+      "district": "新加坡",
+      "count": 12,
+      "avg_rating": null
+    },
+    {
+      "district": "法国",
+      "count": 11,
+      "avg_rating": null
+    },
+    {
+      "district": "甘肃",
+      "count": 11,
+      "avg_rating": null
+    },
+    {
+      "district": "青海",
+      "count": 7,
+      "avg_rating": null
+    },
+    {
+      "district": "泰国",
+      "count": 6,
+      "avg_rating": null
+    },
+    {
+      "district": "意大利",
+      "count": 6,
+      "avg_rating": null
+    },
+    {
+      "district": "西班牙",
+      "count": 4,
+      "avg_rating": null
+    },
+    {
+      "district": "新西兰",
+      "count": 3,
+      "avg_rating": null
+    },
+    {
+      "district": "墨西哥",
+      "count": 2,
+      "avg_rating": null
+    },
+    {
+      "district": "德国",
+      "count": 2,
+      "avg_rating": null
+    },
+    {
+      "district": "俄罗斯",
+      "count": 2,
+      "avg_rating": null
+    },
+    {
+      "district": "西藏",
+      "count": 1,
+      "avg_rating": null
+    },
+    {
+      "district": "土耳其",
+      "count": 1,
+      "avg_rating": null
+    },
+    {
+      "district": "印度尼西亚",
+      "count": 1,
+      "avg_rating": null
+    },
+    {
+      "district": "瑞士",
+      "count": 1,
+      "avg_rating": null
+    }
+  ]
+}

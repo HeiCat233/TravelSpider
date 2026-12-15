@@ -1,0 +1,35 @@
+{
+  "generated_at": "2026-12-09T19:36:52",
+  "source": "rednote_travel.csv",
+  "sample_size": 40,
+  "kunming_related": 13,
+  "errors": 0,
+  "extract_rate": 85.0,
+  "aspects_per_review": 2.4,
+  "aspect_dist": {
+    "景色": 23,
+    "环境": 21,
+    "交通": 14,
+    "价格": 11,
+    "餐饮": 8,
+    "排队": 7,
+    "其他": 5,
+    "服务": 4,
+    "设施": 3
+  },
+  "aspect_kinds": 9,
+  "has_scenery": 23,
+  "has_queue": 7,
+  "polarity_dist": {
+    "positive": 75,
+    "negative": 9,
+    "neutral": 12
+  },
+  "overall_dist": {
+    "positive": 30,
+    "neutral": 8,
+    "negative": 2
+  },
+  "evidence_hit_rate": 90.6,
+  "error_detail": []
+}

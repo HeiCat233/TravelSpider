@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}POI 榜单 · {{ project_name }}{% endblock %}
+{% block content %}
+<section class="toolbar">
+  <label>内容品类
+    <select id="filter-category"><option value="">全部</option></select>
+  </label>
+  <label>搜索
+    <input id="filter-keyword" type="search" placeholder="输入 POI 名称">
+  </label>
+  <button id="btn-reset" class="ghost">重置</button>
+</section>
+
+<section class="grid-2">
+  <div class="panel">
+    <h3>景点提及 Top 20</h3>
+    <div id="chart-poi-bar" class="chart tall"></div>
+  </div>
+  <div class="panel">
+    <h3>POI 共现网络</h3>
+    <div id="chart-cooccur" class="chart tall"></div>
+  </div>
+</section>
+
+<section class="panel">
+  <h3>榜单明细</h3>
+  <table class="data-table" id="poi-table">
+    <thead>
+      <tr><th>排名</th><th>景点</th><th>内容品类</th><th>提及笔记</th><th>占比</th></tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/poi.js') }}"></script>
+{% endblock %}

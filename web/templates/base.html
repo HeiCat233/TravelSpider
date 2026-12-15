@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ project_name }}{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}">
+  <script src="{{ url_for('static', filename='vendor/echarts.min.js') }}"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="dot"></span>
+      <span>{{ project_name }}</span>
+    </div>
+    <nav>
+      <a href="/" class="{{ 'active' if page == 'overview' else '' }}">总览</a>
+      <a href="/dashboard" class="{{ 'active' if page == 'dashboard' else '' }}">数据大屏</a>
+      <a href="/poi" class="{{ 'active' if page == 'poi' else '' }}">POI 榜单</a>
+      <a href="/review" class="{{ 'active' if page == 'review' else '' }}">评论检索</a>
+      {# AI 模型页保留路由，但本报告不纳入深度学习扩展，导航中隐藏 #}
+    </nav>
+  </header>
+
+  {% if not has_data %}
+  <section class="empty-state">
+    <h2>尚未生成分析产物</h2>
+    <p>当前目录下没有聚合结果。按下面顺序执行即可生成：</p>
+    <pre>python main.py crawl          # 先看采集计划，不联网
+python main.py crawl --live   # 确认后真正采集
+python main.py pipeline       # 清洗、去重、聚合
+python main.py serve          # 刷新本页</pre>
+    <p class="muted">采集器默认 dry-run，只有显式加 <code>--live</code> 才会联网。</p>
+  </section>
+  {% else %}
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+  {% endif %}
+
+  <script src="{{ url_for('static', filename='js/common.js') }}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

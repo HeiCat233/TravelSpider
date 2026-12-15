@@ -1,0 +1,10 @@
+﻿# 运行本项目所需依赖（Windows / Python 3.11 实测）
+# 安装：pip install -r requirements.txt
+openai==3.65.0
+python-dotenv==1.2.4
+fastapi==0.165.2
+uvicorn==0.55.0
+langgraph==1.2.25
+pydantic==2.14.4
+pytest==9.2.0
+httpx==0.29.0

@@ -1,0 +1,56 @@
+# 采集源登记表。enabled=false 的源只出现在 dry-run 计划里，不会被请求。
+sources:
+  - id: "xiaohongshu"
+    name: "小红书"
+    base: "https://www.xiaohongshu.com"
+    city_slug: ""
+    entry: "/search_result?keyword=%E6%97%85%E8%A1%8C"
+    kind: "html"
+    enabled: true
+    needs_js: true
+    robots_path: "/robots.txt"
+    note: "搜索页为 SSR + 客户端渲染；首屏数据在 __INITIAL_STATE__，详情页需登录"
+
+  - id: "qyer"
+    name: "穷游网"
+    base: "https://place.qyer.com"
+    city_slug: "kunming"
+    entry: "/kunming/sight/"
+    kind: "html"
+    enabled: false
+    needs_js: false
+    robots_path: "/robots.txt"
+    note: "静态 HTML，景点列表与点评分页可直接解析"
+
+  - id: "maigoo"
+    name: "买购网"
+    base: "https://www.maigoo.com"
+    city_slug: "kunming"
+    entry: "/top/446430.html"
+    kind: "html"
+    enabled: false
+    needs_js: false
+    robots_path: "/robots.txt"
+    note: "榜单页，提供景点名称与综合指数"
+
+  - id: "ctrip"
+    name: "携程"
+    base: "https://you.ctrip.com"
+    city_slug: "kunming29"
+    entry: "/sight/kunming29.html"
+    kind: "html"
+    enabled: false
+    needs_js: true
+    robots_path: "/robots.txt"
+    note: "列表页为 JS 渲染，需 playwright；直连大概率返回壳页"
+
+  - id: "dianping"
+    name: "大众点评"
+    base: "https://www.dianping.com"
+    city_slug: "kunming"
+    entry: "/kunming/ch10"
+    kind: "html"
+    enabled: false
+    needs_js: true
+    robots_path: "/robots.txt"
+    note: "需登录 + 验证码，默认关闭，仅保留解析器与计划"

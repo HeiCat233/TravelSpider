@@ -1,0 +1,200 @@
+{"id": "p001", "text": "这次出差，窗外能看到滇池，日出很好看。", "expect": {"景色": "positive"}, "type": "single_positive"}
+{"id": "p002", "text": "这次出差，从阳台望出去就是山，视野开阔。", "expect": {"景色": "positive"}, "type": "single_positive"}
+{"id": "p003", "text": "窗外能看到滇池，日出很好看。", "expect": {"景色": "positive"}, "type": "single_positive"}
+{"id": "p004", "text": "到得比较晚，所谓湖景房其实是看停车场。", "expect": {"景色": "negative"}, "type": "single_negative"}
+{"id": "p005", "text": "到得比较晚，窗外正对马路和工地，没什么可看的。", "expect": {"景色": "negative"}, "type": "single_negative"}
+{"id": "p006", "text": "住了两晚，所谓湖景房其实是看停车场。", "expect": {"景色": "negative"}, "type": "single_negative"}
+{"id": "p007", "text": "带家人来的，窗外是普通街景。", "expect": {"景色": "neutral"}, "type": "single_neutral"}
+{"id": "p008", "text": "带家人来的，窗外是普通街景。", "expect": {"景色": "neutral"}, "type": "single_neutral"}
+{"id": "p009", "text": "到得比较晚，房间很安静，隔音做得不错。", "expect": {"环境": "positive"}, "type": "single_positive"}
+{"id": "p010", "text": "到得比较晚，楼道和院子都收拾得清爽。", "expect": {"环境": "positive"}, "type": "single_positive"}
+{"id": "p011", "text": "带家人来的，房间很安静，隔音做得不错。", "expect": {"环境": "positive"}, "type": "single_positive"}
+{"id": "p012", "text": "这次出差，隔壁说话听得一清二楚，整晚没睡好。", "expect": {"环境": "negative"}, "type": "single_negative"}
+{"id": "p013", "text": "到得比较晚，隔壁说话听得一清二楚，整晚没睡好。", "expect": {"环境": "negative"}, "type": "single_negative"}
+{"id": "p014", "text": "这次出差，楼下就是酒吧，吵到凌晨。", "expect": {"环境": "negative"}, "type": "single_negative"}
+{"id": "p015", "text": "周边是居民区，晚上八点后没什么人。", "expect": {"环境": "neutral"}, "type": "single_neutral"}
+{"id": "p016", "text": "周边是居民区，晚上八点后没什么人。", "expect": {"环境": "neutral"}, "type": "single_neutral"}
+{"id": "p017", "text": "住了两晚，两百出头住成这样，值。", "expect": {"价格": "positive"}, "type": "single_positive"}
+{"id": "p018", "text": "这次出差，这个价位很划算，性价比高。", "expect": {"价格": "positive"}, "type": "single_positive"}
+{"id": "p019", "text": "两百出头住成这样，值。", "expect": {"价格": "positive"}, "type": "single_positive"}
+{"id": "p020", "text": "带家人来的，加床还要另收钱，感觉被宰。", "expect": {"价格": "negative"}, "type": "single_negative"}
+{"id": "p021", "text": "加床还要另收钱，感觉被宰。", "expect": {"价格": "negative"}, "type": "single_negative"}
+{"id": "p022", "text": "住了两晚，一晚六百多，明显偏贵。", "expect": {"价格": "negative"}, "type": "single_negative"}
+{"id": "p023", "text": "住了两晚，房价大概三百出头一晚。", "expect": {"价格": "neutral"}, "type": "single_neutral"}
+{"id": "p024", "text": "房价大概三百出头一晚。", "expect": {"价格": "neutral"}, "type": "single_neutral"}
+{"id": "p025", "text": "离地铁站走路五分钟，很方便。", "expect": {"交通": "positive"}, "type": "single_positive"}
+{"id": "p026", "text": "离地铁站走路五分钟，很方便。", "expect": {"交通": "positive"}, "type": "single_positive"}
+{"id": "p027", "text": "到得比较晚，出门就是公交站，去市区很顺。", "expect": {"交通": "positive"}, "type": "single_positive"}
+{"id": "p028", "text": "位置太偏，打车半小时都打不到。", "expect": {"交通": "negative"}, "type": "single_negative"}
+{"id": "p029", "text": "住了两晚，导航都找不到，绕了两圈。", "expect": {"交通": "negative"}, "type": "single_negative"}
+{"id": "p030", "text": "这次出差，导航都找不到，绕了两圈。", "expect": {"交通": "negative"}, "type": "single_negative"}
+{"id": "p031", "text": "带家人来的，在环城南路附近，坐车十分钟到。", "expect": {"交通": "neutral"}, "type": "single_neutral"}
+{"id": "p032", "text": "这次出差，在环城南路附近，坐车十分钟到。", "expect": {"交通": "neutral"}, "type": "single_neutral"}
+{"id": "p033", "text": "前台很热情，还帮我们提前办了入住。", "expect": {"服务": "positive"}, "type": "single_positive"}
+{"id": "p034", "text": "带家人来的，前台很热情，还帮我们提前办了入住。", "expect": {"服务": "positive"}, "type": "single_positive"}
+{"id": "p035", "text": "到得比较晚，前台很热情，还帮我们提前办了入住。", "expect": {"服务": "positive"}, "type": "single_positive"}
+{"id": "p036", "text": "前台爱答不理，问三句答一句。", "expect": {"服务": "negative"}, "type": "single_negative"}
+{"id": "p037", "text": "住了两晚，前台爱答不理，问三句答一句。", "expect": {"服务": "negative"}, "type": "single_negative"}
+{"id": "p038", "text": "住了两晚，退房时多收了钱，解释也不给。", "expect": {"服务": "negative"}, "type": "single_negative"}
+{"id": "p039", "text": "带家人来的，办入住用了十来分钟。", "expect": {"服务": "neutral"}, "type": "single_neutral"}
+{"id": "p040", "text": "住了两晚，办入住用了十来分钟。", "expect": {"服务": "neutral"}, "type": "single_neutral"}
+{"id": "p041", "text": "到得比较晚，床单很干净，浴室没有异味。", "expect": {"卫生": "positive"}, "type": "single_positive"}
+{"id": "p042", "text": "这次出差，卫生间擦得发亮，毛巾是新的。", "expect": {"卫生": "positive"}, "type": "single_positive"}
+{"id": "p043", "text": "到得比较晚，床单很干净，浴室没有异味。", "expect": {"卫生": "positive"}, "type": "single_positive"}
+{"id": "p044", "text": "这次出差，地毯上有头发，杯子有水垢。", "expect": {"卫生": "negative"}, "type": "single_negative"}
+{"id": "p045", "text": "带家人来的，地毯上有头发，杯子有水垢。", "expect": {"卫生": "negative"}, "type": "single_negative"}
+{"id": "p046", "text": "住了两晚，毛巾上有污渍，卫生间一股味道。", "expect": {"卫生": "negative"}, "type": "single_negative"}
+{"id": "p047", "text": "带家人来的，每天有人来打扫一次。", "expect": {"卫生": "neutral"}, "type": "single_neutral"}
+{"id": "p048", "text": "到得比较晚，每天有人来打扫一次。", "expect": {"卫生": "neutral"}, "type": "single_neutral"}
+{"id": "p049", "text": "办理入住几乎没排队。", "expect": {"排队": "positive"}, "type": "single_positive"}
+{"id": "p050", "text": "退房刷一下就走了，很快。", "expect": {"排队": "positive"}, "type": "single_positive"}
+{"id": "p051", "text": "住了两晚，退房刷一下就走了，很快。", "expect": {"排队": "positive"}, "type": "single_positive"}
+{"id": "p052", "text": "带家人来的，办入住排了四十分钟。", "expect": {"排队": "negative"}, "type": "single_negative"}
+{"id": "p053", "text": "带家人来的，前台只有一个人，队伍排到门口。", "expect": {"排队": "negative"}, "type": "single_negative"}
+{"id": "p054", "text": "住了两晚，前台只有一个人，队伍排到门口。", "expect": {"排队": "negative"}, "type": "single_negative"}
+{"id": "p055", "text": "前台有三四个人在等。", "expect": {"排队": "neutral"}, "type": "single_neutral"}
+{"id": "p056", "text": "带家人来的，前台有三四个人在等。", "expect": {"排队": "neutral"}, "type": "single_neutral"}
+{"id": "p057", "text": "到得比较晚，房间设备很新，插座够用。", "expect": {"设施": "positive"}, "type": "single_positive"}
+{"id": "p058", "text": "住了两晚，房间设备很新，插座够用。", "expect": {"设施": "positive"}, "type": "single_positive"}
+{"id": "p059", "text": "空调热水都好用，网络也快。", "expect": {"设施": "positive"}, "type": "single_positive"}
+{"id": "p060", "text": "这次出差，淋浴头堵了，电梯还老坏。", "expect": {"设施": "negative"}, "type": "single_negative"}
+{"id": "p061", "text": "住了两晚，淋浴头堵了，电梯还老坏。", "expect": {"设施": "negative"}, "type": "single_negative"}
+{"id": "p062", "text": "空调不制冷，热水半天不来。", "expect": {"设施": "negative"}, "type": "single_negative"}
+{"id": "p063", "text": "房间配了空调和电视。", "expect": {"设施": "neutral"}, "type": "single_neutral"}
+{"id": "p064", "text": "这次出差，房间配了空调和电视。", "expect": {"设施": "neutral"}, "type": "single_neutral"}
+{"id": "p065", "text": "这次出差，早餐种类多，米线很好吃。", "expect": {"餐饮": "positive"}, "type": "single_positive"}
+{"id": "p066", "text": "餐厅的汽锅鸡味道正。", "expect": {"餐饮": "positive"}, "type": "single_positive"}
+{"id": "p067", "text": "这次出差，餐厅的汽锅鸡味道正。", "expect": {"餐饮": "positive"}, "type": "single_positive"}
+{"id": "p068", "text": "这次出差，餐厅上菜慢，菜也偏咸。", "expect": {"餐饮": "negative"}, "type": "single_negative"}
+{"id": "p069", "text": "早餐很凑合，粥是凉的。", "expect": {"餐饮": "negative"}, "type": "single_negative"}
+{"id": "p070", "text": "餐厅上菜慢，菜也偏咸。", "expect": {"餐饮": "negative"}, "type": "single_negative"}
+{"id": "p071", "text": "含早餐，七点开餐。", "expect": {"餐饮": "neutral"}, "type": "single_neutral"}
+{"id": "p072", "text": "带家人来的，含早餐，七点开餐。", "expect": {"餐饮": "neutral"}, "type": "single_neutral"}
+{"id": "p073", "text": "房间一点都不吵，睡得挺踏实。", "expect": {"环境": "positive"}, "type": "negation"}
+{"id": "p074", "text": "带家人来的，毛巾不脏，卫生间也没有怪味。", "expect": {"卫生": "positive"}, "type": "negation"}
+{"id": "p075", "text": "到得比较晚，这个价格不算贵。", "expect": {"价格": "positive"}, "type": "negation"}
+{"id": "p076", "text": "带家人来的，离地铁不算远，走过去十分钟。", "expect": {"交通": "positive"}, "type": "negation"}
+{"id": "p077", "text": "到得比较晚，设施不算旧，空调热水都能用。", "expect": {"设施": "positive"}, "type": "negation"}
+{"id": "p078", "text": "这次出差，前台态度不冷淡，问什么都答。", "expect": {"服务": "positive"}, "type": "negation"}
+{"id": "p079", "text": "到得比较晚，早餐不算差，米线还热乎。", "expect": {"餐饮": "positive"}, "type": "negation"}
+{"id": "p080", "text": "带家人来的，窗外景色不差，能看到山。", "expect": {"景色": "positive"}, "type": "negation"}
+{"id": "p081", "text": "这次出差，前台很热情，还帮我们提前办了入住，不过房间设备很新，插座够用。", "expect": {"服务": "positive", "设施": "positive"}, "type": "multi"}
+{"id": "p082", "text": "隔壁说话听得一清二楚，整晚没睡好，不过卫生间擦得发亮，毛巾是新的。", "expect": {"环境": "negative", "卫生": "positive"}, "type": "multi"}
+{"id": "p083", "text": "带家人来的，前台只有一个人，队伍排到门口，不过床单很干净，浴室没有异味。", "expect": {"排队": "negative", "卫生": "positive"}, "type": "multi"}
+{"id": "p084", "text": "住了两晚，窗外能看到滇池，日出很好看，不过空调热水都好用，网络也快。", "expect": {"景色": "positive", "设施": "positive"}, "type": "multi"}
+{"id": "p085", "text": "到得比较晚，楼道和院子都收拾得清爽，不过毛巾上有污渍，卫生间一股味道。", "expect": {"环境": "positive", "卫生": "negative"}, "type": "multi"}
+{"id": "p086", "text": "带家人来的，淋浴头堵了，电梯还老坏，不过办入住排了四十分钟。", "expect": {"设施": "negative", "排队": "negative"}, "type": "multi"}
+{"id": "p087", "text": "带家人来的，出门就是公交站，去市区很顺，不过退房时多收了钱，解释也不给。", "expect": {"交通": "positive", "服务": "negative"}, "type": "multi"}
+{"id": "p088", "text": "地毯上有头发，杯子有水垢，不过房间很安静，隔音做得不错。", "expect": {"卫生": "negative", "环境": "positive"}, "type": "multi"}
+{"id": "p089", "text": "到得比较晚，出门就是公交站，去市区很顺，不过从阳台望出去就是山，视野开阔。", "expect": {"交通": "positive", "景色": "positive"}, "type": "multi"}
+{"id": "p090", "text": "到得比较晚，行李员主动帮拿箱子，态度好，不过房间很安静，隔音做得不错。", "expect": {"服务": "positive", "环境": "positive"}, "type": "multi"}
+{"id": "p091", "text": "住了两晚，早餐种类多，米线很好吃，不过位置太偏，打车半小时都打不到。", "expect": {"餐饮": "positive", "交通": "negative"}, "type": "multi"}
+{"id": "p092", "text": "住了两晚，离地铁站走路五分钟，很方便，不过窗外正对马路和工地，没什么可看的。", "expect": {"交通": "positive", "景色": "negative"}, "type": "multi"}
+{"id": "p093", "text": "带家人来的，空调热水都好用，网络也快，不过所谓湖景房其实是看停车场。", "expect": {"设施": "positive", "景色": "negative"}, "type": "multi"}
+{"id": "p094", "text": "到得比较晚，一晚六百多，明显偏贵，不过所谓湖景房其实是看停车场。", "expect": {"价格": "negative", "景色": "negative"}, "type": "multi"}
+{"id": "p095", "text": "隔壁说话听得一清二楚，整晚没睡好，不过离地铁站走路五分钟，很方便。", "expect": {"环境": "negative", "交通": "positive"}, "type": "multi"}
+{"id": "p096", "text": "到得比较晚，淋浴头堵了，电梯还老坏，不过这个价位很划算，性价比高。", "expect": {"设施": "negative", "价格": "positive"}, "type": "multi"}
+{"id": "p097", "text": "住了两晚，卫生间擦得发亮，毛巾是新的，不过退房刷一下就走了，很快。", "expect": {"卫生": "positive", "排队": "positive"}, "type": "multi"}
+{"id": "p098", "text": "到得比较晚，餐厅上菜慢，菜也偏咸，不过退房时多收了钱，解释也不给。", "expect": {"餐饮": "negative", "服务": "negative"}, "type": "multi"}
+{"id": "p099", "text": "住了两晚，毛巾上有污渍，卫生间一股味道，不过房间设备很新，插座够用。", "expect": {"卫生": "negative", "设施": "positive"}, "type": "multi"}
+{"id": "p100", "text": "这次出差，前台很热情，还帮我们提前办了入住，不过床单很干净，浴室没有异味。", "expect": {"服务": "positive", "卫生": "positive"}, "type": "multi"}
+{"id": "p101", "text": "前台很热情，还帮我们提前办了入住，不过出门就是公交站，去市区很顺。", "expect": {"服务": "positive", "交通": "positive"}, "type": "multi"}
+{"id": "p102", "text": "到得比较晚，退房时多收了钱，解释也不给，不过出门就是公交站，去市区很顺。", "expect": {"服务": "negative", "交通": "positive"}, "type": "multi"}
+{"id": "p103", "text": "这次出差，两百出头住成这样，值，不过隔壁说话听得一清二楚，整晚没睡好。", "expect": {"价格": "positive", "环境": "negative"}, "type": "multi"}
+{"id": "p104", "text": "到得比较晚，地毯上有头发，杯子有水垢，不过一晚六百多，明显偏贵。", "expect": {"卫生": "negative", "价格": "negative"}, "type": "multi"}
+{"id": "p105", "text": "卫生间擦得发亮，毛巾是新的，不过前台爱答不理，问三句答一句。", "expect": {"卫生": "positive", "服务": "negative"}, "type": "multi"}
+{"id": "p106", "text": "地毯上有头发，杯子有水垢，不过房间很安静，隔音做得不错。", "expect": {"卫生": "negative", "环境": "positive"}, "type": "multi"}
+{"id": "p107", "text": "住了两晚，床单很干净，浴室没有异味，不过淋浴头堵了，电梯还老坏。", "expect": {"卫生": "positive", "设施": "negative"}, "type": "multi"}
+{"id": "p108", "text": "住了两晚，前台很热情，还帮我们提前办了入住，不过窗外能看到滇池，日出很好看。", "expect": {"服务": "positive", "景色": "positive"}, "type": "multi"}
+{"id": "p109", "text": "住了两晚，办理入住几乎没排队，不过导航都找不到，绕了两圈。", "expect": {"排队": "positive", "交通": "negative"}, "type": "multi"}
+{"id": "p110", "text": "住了两晚，退房刷一下就走了，很快，不过所谓湖景房其实是看停车场。", "expect": {"排队": "positive", "景色": "negative"}, "type": "multi"}
+{"id": "p111", "text": "所谓湖景房其实是看停车场，不过毛巾上有污渍，卫生间一股味道。", "expect": {"景色": "negative", "卫生": "negative"}, "type": "multi"}
+{"id": "p112", "text": "住了两晚，导航都找不到，绕了两圈，不过楼道和院子都收拾得清爽。", "expect": {"交通": "negative", "环境": "positive"}, "type": "multi"}
+{"id": "p113", "text": "带家人来的，出门就是公交站，去市区很顺，不过餐厅上菜慢，菜也偏咸。", "expect": {"交通": "positive", "餐饮": "negative"}, "type": "multi"}
+{"id": "p114", "text": "退房时多收了钱，解释也不给，不过办理入住几乎没排队。", "expect": {"服务": "negative", "排队": "positive"}, "type": "multi"}
+{"id": "p115", "text": "到得比较晚，加床还要另收钱，感觉被宰，不过退房刷一下就走了，很快。", "expect": {"价格": "negative", "排队": "positive"}, "type": "multi"}
+{"id": "p116", "text": "餐厅的汽锅鸡味道正，不过出门就是公交站，去市区很顺。", "expect": {"餐饮": "positive", "交通": "positive"}, "type": "multi"}
+{"id": "p117", "text": "带家人来的，离地铁站走路五分钟，很方便，不过这个价位很划算，性价比高。", "expect": {"交通": "positive", "价格": "positive"}, "type": "multi"}
+{"id": "p118", "text": "这次出差，退房刷一下就走了，很快，不过两百出头住成这样，值。", "expect": {"排队": "positive", "价格": "positive"}, "type": "multi"}
+{"id": "p119", "text": "带家人来的，从阳台望出去就是山，视野开阔，不过卫生间擦得发亮，毛巾是新的。", "expect": {"景色": "positive", "卫生": "positive"}, "type": "multi"}
+{"id": "p120", "text": "住了两晚，餐厅上菜慢，菜也偏咸，不过行李员主动帮拿箱子，态度好。", "expect": {"餐饮": "negative", "服务": "positive"}, "type": "multi"}
+{"id": "p121", "text": "带家人来的，这个价位很划算，性价比高，不过床单很干净，浴室没有异味。", "expect": {"价格": "positive", "卫生": "positive"}, "type": "multi"}
+{"id": "p122", "text": "到得比较晚，卫生间擦得发亮，毛巾是新的，不过空调不制冷，热水半天不来。", "expect": {"卫生": "positive", "设施": "negative"}, "type": "multi"}
+{"id": "p123", "text": "这次出差，行李员主动帮拿箱子，态度好，不过房间设备很新，插座够用。", "expect": {"服务": "positive", "设施": "positive"}, "type": "multi"}
+{"id": "p124", "text": "带家人来的，餐厅上菜慢，菜也偏咸，不过卫生间擦得发亮，毛巾是新的。", "expect": {"餐饮": "negative", "卫生": "positive"}, "type": "multi"}
+{"id": "p125", "text": "到得比较晚，办入住排了四十分钟，不过窗外正对马路和工地，没什么可看的。", "expect": {"排队": "negative", "景色": "negative"}, "type": "multi"}
+{"id": "p126", "text": "住了两晚，从阳台望出去就是山，视野开阔，不过房间设备很新，插座够用。", "expect": {"景色": "positive", "设施": "positive"}, "type": "multi"}
+{"id": "p127", "text": "到得比较晚，床单很干净，浴室没有异味，不过空调热水都好用，网络也快。", "expect": {"卫生": "positive", "设施": "positive"}, "type": "multi"}
+{"id": "p128", "text": "住了两晚，窗外正对马路和工地，没什么可看的，不过隔壁说话听得一清二楚，整晚没睡好。", "expect": {"景色": "negative", "环境": "negative"}, "type": "multi"}
+{"id": "p129", "text": "到得比较晚，淋浴头堵了，电梯还老坏，不过地毯上有头发，杯子有水垢。", "expect": {"设施": "negative", "卫生": "negative"}, "type": "multi"}
+{"id": "p130", "text": "住了两晚，地毯上有头发，杯子有水垢，不过两百出头住成这样，值。", "expect": {"卫生": "negative", "价格": "positive"}, "type": "multi"}
+{"id": "p131", "text": "这次出差，两百出头住成这样，值，不过位置太偏，打车半小时都打不到。", "expect": {"价格": "positive", "交通": "negative"}, "type": "multi"}
+{"id": "p132", "text": "住了两晚，早餐种类多，米线很好吃，不过位置太偏，打车半小时都打不到。", "expect": {"餐饮": "positive", "交通": "negative"}, "type": "multi"}
+{"id": "p133", "text": "房间很安静，隔音做得不错，不过床单很干净，浴室没有异味。", "expect": {"环境": "positive", "卫生": "positive"}, "type": "multi"}
+{"id": "p134", "text": "住了两晚，卫生间擦得发亮，毛巾是新的，不过离地铁站走路五分钟，很方便。", "expect": {"卫生": "positive", "交通": "positive"}, "type": "multi"}
+{"id": "p135", "text": "到得比较晚，空调不制冷，热水半天不来，不过窗外正对马路和工地，没什么可看的。", "expect": {"设施": "negative", "景色": "negative"}, "type": "multi"}
+{"id": "p136", "text": "住了两晚，加床还要另收钱，感觉被宰，不过餐厅的汽锅鸡味道正。", "expect": {"价格": "negative", "餐饮": "positive"}, "type": "multi"}
+{"id": "p137", "text": "卫生间擦得发亮，毛巾是新的，不过退房时多收了钱，解释也不给。", "expect": {"卫生": "positive", "服务": "negative"}, "type": "multi"}
+{"id": "p138", "text": "这次出差，办理入住几乎没排队，不过从阳台望出去就是山，视野开阔。", "expect": {"排队": "positive", "景色": "positive"}, "type": "multi"}
+{"id": "p139", "text": "带家人来的，前台只有一个人，队伍排到门口，不过毛巾上有污渍，卫生间一股味道。", "expect": {"排队": "negative", "卫生": "negative"}, "type": "multi"}
+{"id": "p140", "text": "早餐种类多，米线很好吃，不过加床还要另收钱，感觉被宰。", "expect": {"餐饮": "positive", "价格": "negative"}, "type": "multi"}
+{"id": "p141", "text": "住了两晚，退房时多收了钱，解释也不给，不过退房刷一下就走了，很快。", "expect": {"服务": "negative", "排队": "positive"}, "type": "multi"}
+{"id": "p142", "text": "带家人来的，前台只有一个人，队伍排到门口，不过楼下就是酒吧，吵到凌晨。", "expect": {"排队": "negative", "环境": "negative"}, "type": "multi"}
+{"id": "p143", "text": "退房时多收了钱，解释也不给，不过办理入住几乎没排队。", "expect": {"服务": "negative", "排队": "positive"}, "type": "multi"}
+{"id": "p144", "text": "带家人来的，导航都找不到，绕了两圈，不过早餐很凑合，粥是凉的。", "expect": {"交通": "negative", "餐饮": "negative"}, "type": "multi"}
+{"id": "p145", "text": "退房时多收了钱，解释也不给，不过办理入住几乎没排队。", "expect": {"服务": "negative", "排队": "positive"}, "type": "multi"}
+{"id": "p146", "text": "这次出差，毛巾上有污渍，卫生间一股味道，不过两百出头住成这样，值。", "expect": {"卫生": "negative", "价格": "positive"}, "type": "multi"}
+{"id": "p147", "text": "隔壁说话听得一清二楚，整晚没睡好，不过淋浴头堵了，电梯还老坏。", "expect": {"环境": "negative", "设施": "negative"}, "type": "multi"}
+{"id": "p148", "text": "住了两晚，出门就是公交站，去市区很顺，不过两百出头住成这样，值。", "expect": {"交通": "positive", "价格": "positive"}, "type": "multi"}
+{"id": "p149", "text": "到得比较晚，房间设备很新，插座够用，不过前台只有一个人，队伍排到门口。", "expect": {"设施": "positive", "排队": "negative"}, "type": "multi"}
+{"id": "p150", "text": "到得比较晚，从阳台望出去就是山，视野开阔，不过办入住排了四十分钟。", "expect": {"景色": "positive", "排队": "negative"}, "type": "multi"}
+{"id": "p151", "text": "这次出差，空调热水都好用，网络也快，不过早餐很凑合，粥是凉的。", "expect": {"设施": "positive", "餐饮": "negative"}, "type": "multi"}
+{"id": "p152", "text": "前台很热情，还帮我们提前办了入住，不过毛巾上有污渍，卫生间一股味道。", "expect": {"服务": "positive", "卫生": "negative"}, "type": "multi"}
+{"id": "p153", "text": "住了两晚，空调热水都好用，网络也快，不过出门就是公交站，去市区很顺。", "expect": {"设施": "positive", "交通": "positive"}, "type": "multi"}
+{"id": "p154", "text": "到得比较晚，这个价位很划算，性价比高，不过地毯上有头发，杯子有水垢。", "expect": {"价格": "positive", "卫生": "negative"}, "type": "multi"}
+{"id": "p155", "text": "带家人来的，这个价位很划算，性价比高，不过办理入住几乎没排队。", "expect": {"价格": "positive", "排队": "positive"}, "type": "multi"}
+{"id": "p156", "text": "带家人来的，楼道和院子都收拾得清爽，不过位置太偏，打车半小时都打不到。", "expect": {"环境": "positive", "交通": "negative"}, "type": "multi"}
+{"id": "p157", "text": "前台很热情，还帮我们提前办了入住，不过导航都找不到，绕了两圈。", "expect": {"服务": "positive", "交通": "negative"}, "type": "multi"}
+{"id": "p158", "text": "这次出差，加床还要另收钱，感觉被宰，不过淋浴头堵了，电梯还老坏。", "expect": {"价格": "negative", "设施": "negative"}, "type": "multi"}
+{"id": "p159", "text": "这次出差，空调热水都好用，网络也快，不过从阳台望出去就是山，视野开阔。", "expect": {"设施": "positive", "景色": "positive"}, "type": "multi"}
+{"id": "p160", "text": "到得比较晚，所谓湖景房其实是看停车场，不过一晚六百多，明显偏贵。", "expect": {"景色": "negative", "价格": "negative"}, "type": "multi"}
+{"id": "p161", "text": "到得比较晚，楼道和院子都收拾得清爽，不过餐厅上菜慢，菜也偏咸。", "expect": {"环境": "positive", "餐饮": "negative"}, "type": "multi"}
+{"id": "p162", "text": "带家人来的，窗外能看到滇池，日出很好看，不过床单很干净，浴室没有异味。", "expect": {"景色": "positive", "卫生": "positive"}, "type": "multi"}
+{"id": "p163", "text": "这次出差，位置太偏，打车半小时都打不到，不过加床还要另收钱，感觉被宰。", "expect": {"交通": "negative", "价格": "negative"}, "type": "multi"}
+{"id": "p164", "text": "这次出差，床单很干净，浴室没有异味，不过早餐很凑合，粥是凉的。", "expect": {"卫生": "positive", "餐饮": "negative"}, "type": "multi"}
+{"id": "p165", "text": "空调不制冷，热水半天不来，不过隔壁说话听得一清二楚，整晚没睡好。", "expect": {"设施": "negative", "环境": "negative"}, "type": "multi"}
+{"id": "p166", "text": "带家人来的，房间设备很新，插座够用，不过退房时多收了钱，解释也不给。", "expect": {"设施": "positive", "服务": "negative"}, "type": "multi"}
+{"id": "p167", "text": "餐厅上菜慢，菜也偏咸，不过导航都找不到，绕了两圈。", "expect": {"餐饮": "negative", "交通": "negative"}, "type": "multi"}
+{"id": "p168", "text": "空调不制冷，热水半天不来，不过所谓湖景房其实是看停车场。", "expect": {"设施": "negative", "景色": "negative"}, "type": "multi"}
+{"id": "p169", "text": "到得比较晚，前台爱答不理，问三句答一句，不过餐厅上菜慢，菜也偏咸。", "expect": {"服务": "negative", "餐饮": "negative"}, "type": "multi"}
+{"id": "p170", "text": "前台很热情，还帮我们提前办了入住，不过毛巾上有污渍，卫生间一股味道。", "expect": {"服务": "positive", "卫生": "negative"}, "type": "multi"}
+{"id": "p171", "text": "住了两晚，早餐种类多，米线很好吃，不过窗外正对马路和工地，没什么可看的。", "expect": {"餐饮": "positive", "景色": "negative"}, "type": "multi"}
+{"id": "p172", "text": "这次出差，卫生间擦得发亮，毛巾是新的，不过前台爱答不理，问三句答一句。", "expect": {"卫生": "positive", "服务": "negative"}, "type": "multi"}
+{"id": "p173", "text": "住了两晚，地毯上有头发，杯子有水垢，不过位置太偏，打车半小时都打不到。", "expect": {"卫生": "negative", "交通": "negative"}, "type": "multi"}
+{"id": "p174", "text": "到得比较晚，行李员主动帮拿箱子，态度好，不过退房刷一下就走了，很快。", "expect": {"服务": "positive", "排队": "positive"}, "type": "multi"}
+{"id": "p175", "text": "带家人来的，出门就是公交站，去市区很顺，不过早餐很凑合，粥是凉的。", "expect": {"交通": "positive", "餐饮": "negative"}, "type": "multi"}
+{"id": "p176", "text": "带家人来的，前台爱答不理，问三句答一句，不过早餐种类多，米线很好吃。", "expect": {"服务": "negative", "餐饮": "positive"}, "type": "multi"}
+{"id": "p177", "text": "住了两晚，两百出头住成这样，值，不过床单很干净，浴室没有异味。", "expect": {"价格": "positive", "卫生": "positive"}, "type": "multi"}
+{"id": "p178", "text": "毛巾上有污渍，卫生间一股味道，不过楼道和院子都收拾得清爽。", "expect": {"卫生": "negative", "环境": "positive"}, "type": "multi"}
+{"id": "p179", "text": "到得比较晚，位置太偏，打车半小时都打不到，不过退房时多收了钱，解释也不给。", "expect": {"交通": "negative", "服务": "negative"}, "type": "multi"}
+{"id": "p180", "text": "住了两晚，早餐很凑合，粥是凉的，不过退房刷一下就走了，很快。", "expect": {"餐饮": "negative", "排队": "positive"}, "type": "multi"}
+{"id": "p181", "text": "带家人来的，隔壁说话听得一清二楚，整晚没睡好，不过退房刷一下就走了，很快。", "expect": {"环境": "negative", "排队": "positive"}, "type": "multi"}
+{"id": "p182", "text": "住了两晚，房间设备很新，插座够用，不过前台很热情，还帮我们提前办了入住。", "expect": {"设施": "positive", "服务": "positive"}, "type": "multi"}
+{"id": "p183", "text": "这次出差，早餐很凑合，粥是凉的，不过离地铁站走路五分钟，很方便。", "expect": {"餐饮": "negative", "交通": "positive"}, "type": "multi"}
+{"id": "p184", "text": "住了两晚，行李员主动帮拿箱子，态度好，不过卫生间擦得发亮，毛巾是新的。", "expect": {"服务": "positive", "卫生": "positive"}, "type": "multi"}
+{"id": "p185", "text": "位置太偏，打车半小时都打不到，不过淋浴头堵了，电梯还老坏。", "expect": {"交通": "negative", "设施": "negative"}, "type": "multi"}
+{"id": "p186", "text": "这次出差，办入住排了四十分钟，不过床单很干净，浴室没有异味。", "expect": {"排队": "negative", "卫生": "positive"}, "type": "multi"}
+{"id": "p187", "text": "这次出差，办入住排了四十分钟，不过两百出头住成这样，值。", "expect": {"排队": "negative", "价格": "positive"}, "type": "multi"}
+{"id": "p188", "text": "这次出差，前台很热情，还帮我们提前办了入住，不过卫生间擦得发亮，毛巾是新的。", "expect": {"服务": "positive", "卫生": "positive"}, "type": "multi"}
+{"id": "p189", "text": "房间设备很新，插座够用，不过这个价位很划算，性价比高。", "expect": {"设施": "positive", "价格": "positive"}, "type": "multi"}
+{"id": "p190", "text": "这次出差，办入住排了四十分钟，不过这个价位很划算，性价比高。", "expect": {"排队": "negative", "价格": "positive"}, "type": "multi"}
+{"id": "p191", "text": "这次出差，餐厅的汽锅鸡味道正，不过导航都找不到，绕了两圈。", "expect": {"餐饮": "positive", "交通": "negative"}, "type": "multi"}
+{"id": "p192", "text": "住了两晚，两百出头住成这样，值，不过窗外正对马路和工地，没什么可看的。", "expect": {"价格": "positive", "景色": "negative"}, "type": "multi"}
+{"id": "p193", "text": "下午三点到店，第二天一早就退房走了。", "expect": {}, "type": "none_strict"}
+{"id": "p194", "text": "我们一共三个人，订了两间房。", "expect": {}, "type": "none_borderline"}
+{"id": "p195", "text": "这次是出差路过，住了两晚。", "expect": {}, "type": "none_strict"}
+{"id": "p196", "text": "朋友推荐的这家，说是在附近上班常来。", "expect": {}, "type": "none_strict"}
+{"id": "p197", "text": "入住的时候带了身份证登记。", "expect": {}, "type": "none_borderline"}
+{"id": "p198", "text": "房间在六楼，电梯上去两分钟。", "expect": {}, "type": "none_borderline"}
+{"id": "p199", "text": "提前一周在网上订的，到店直接办手续。", "expect": {}, "type": "none_borderline"}
+{"id": "p200", "text": "这次是第二次来昆明，顺路住一晚。", "expect": {}, "type": "none_strict"}

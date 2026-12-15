@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>安全演示 · 独立实例</title>
+  <style>
+    body { margin:0; background:#0f1720; color:#e6edf3; font-family:"Microsoft YaHei",sans-serif; font-size:14px; }
+    main { max-width: 1080px; margin: 0 auto; padding: 26px 22px 60px; }
+    h1 { font-size: 20px; margin: 0 0 6px; }
+    .sub { color:#8b9bab; font-size:12px; margin-bottom:22px; }
+    .panel { background:#17212b; border:1px solid #263443; border-radius:12px; padding:16px 18px; margin-bottom:16px; }
+    .panel h2 { font-size:15px; margin:0 0 12px; }
+    .row { display:flex; gap:12px; flex-wrap:wrap; align-items:flex-end; }
+    label { display:flex; flex-direction:column; gap:4px; color:#8b9bab; font-size:12px; }
+    input { background:#1d2a36; border:1px solid #263443; color:#e6edf3; border-radius:8px; padding:7px 10px; min-width:170px; }
+    button { background:#4cc2a0; color:#0b1116; border:none; border-radius:8px; padding:8px 15px; font-weight:600; cursor:pointer; }
+    button.ghost { background:transparent; color:#8b9bab; border:1px solid #263443; }
+    table { width:100%; border-collapse:collapse; font-size:12.5px; }
+    th,td { text-align:left; padding:8px; border-bottom:1px solid #263443; vertical-align:top; }
+    th { color:#8b9bab; font-weight:500; }
+    code { font-family:Consolas,monospace; word-break:break-all; color:#5b9dff; font-size:12px; }
+    pre { background:#1d2a36; border:1px solid #263443; border-radius:10px; padding:12px; overflow:auto; font-size:12px; }
+    .warn { color:#f2b544; font-size:12px; }
+    .ok { color:#4cc2a0; }
+    .bad { color:#e5645c; }
+    .badge { font-size:11px; padding:1px 8px; border-radius:999px; border:1px solid #263443; color:#8b9bab; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>安全演示 · 独立实例</h1>
+  <div class="sub">
+    与主系统零耦合：独立端口 8100、独立配置、内存数据。
+    {% if dev_key %}<span class="warn">当前使用演示密钥，生产环境需设置 KUNMING_SECRET_KEY</span>{% endif %}
+  </div>
+
+  <section class="panel">
+    <h2>1. 登录并获取 JWT</h2>
+    <div class="row">
+      <label>用户名 <input id="username" value="viewer"></label>
+      <label>口令 <input id="password" value="Viewer@2026" type="password"></label>
+      <button onclick="login()">登录</button>
+      <button class="ghost" onclick="whoami('viewer')">以 viewer 读用户信息</button>
+      <button class="ghost" onclick="adminOnly()">以 viewer 访问 admin 接口</button>
+    </div>
+    <p id="login-msg" class="sub" style="margin:10px 0 0"></p>
+    <pre id="token-box">token 将显示在这里</pre>
+  </section>
+
+  <section class="panel">
+    <h2>2. 敏感字段：明文 / 密文 / 脱敏 三态对照</h2>
+    <table id="crypto-table">
+      <thead><tr><th>字段</th><th>明文</th><th>AES-256-GCM 密文</th><th>展示层脱敏</th></tr></thead>
+      <tbody><tr><td colspan="4" class="sub">先登录并点击「以 viewer 读用户信息」</td></tr></tbody>
+    </table>
+  </section>
+
+  <section class="panel">
+    <h2>3. 越权拦截与审计日志</h2>
+    <p id="admin-msg" class="sub" style="margin-top:0"></p>
+    <table>
+      <thead><tr><th>时间</th><th>主体</th><th>角色</th><th>动作</th><th>结果</th><th>IP</th></tr></thead>
+      <tbody id="audit-body"><tr><td colspan="6" class="sub">暂无记录</td></tr></tbody>
+    </table>
+  </section>
+
+  <section class="panel">
+    <h2>4. 篡改密文会怎样</h2>
+    <div class="row">
+      <label style="flex:1">密文 <input id="tamper-input" style="width:100%"></label>
+      <button class="ghost" onclick="tamper()">改一个字符再解密</button>
+    </div>
+    <p id="tamper-msg" class="sub" style="margin:10px 0 0"></p>
+  </section>
+</main>
+
+<script>
+let token = "";
+
+async function post(url, body) {
+  const resp = await fetch(url, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(body || {}),
+  });
+  const data = await resp.json().catch(() => ({}));
+  return { status: resp.status, data };
+}
+
+async function login() {
+  const username = document.getElementById("username").value;
+  const password = document.getElementById("password").value;
+  const { status, data } = await post("/api/login", { username, password });
+  const msg = document.getElementById("login-msg");
+  if (status === 200 && data.token) {
+    token = data.token;
+    document.getElementById("token-box").textContent = token;
+    msg.innerHTML = '<span class="ok">登录成功，角色 ' + data.role + "，token 15 分钟过期</span>";
+  } else {
+    msg.innerHTML = '<span class="bad">' + (data.message || "登录失败") + "</span>";
+  }
+  loadAudit();
+}
+
+async function whoami(role) {
+  if (!token) { alert("请先登录"); return; }
+  const resp = await fetch("/api/user", { headers: { Authorization: "Bearer " + token } });
+  const data = await resp.json();
+  if (!resp.ok) { alert(data.message); return; }
+  const tbody = document.querySelector("#crypto-table tbody");
+  const fields = [
+    ["user_id", "用户标识"],
+    ["user_nick", "昵称"],
+    ["ip_location", "归属地"],
+    ["phone", "手机号"],
+  ];
+  tbody.innerHTML = fields
+    .map(
+      ([key, label]) =>
+        `<tr><td>${label}</td><td>${data.plain[key]}</td><td><code>${data.encrypted[key].slice(0, 64)}…</code></td><td>${data.masked[key]}</td></tr>`
+    )
+    .join("");
+  document.getElementById("tamper-input").value = data.encrypted.user_nick;
+}
+
+async function adminOnly() {
+  if (!token) { alert("请先登录"); return; }
+  const resp = await fetch("/api/admin/users", { headers: { Authorization: "Bearer " + token } });
+  const data = await resp.json();
+  const msg = document.getElementById("admin-msg");
+  msg.innerHTML = resp.ok
+    ? '<span class="ok">admin 接口放行</span>'
+    : '<span class="bad">已拦截：HTTP ' + resp.status + " · " + (data.message || "") + "</span>";
+  loadAudit();
+}
+
+async function loadAudit() {
+  const resp = await fetch("/api/audit");
+  const data = await resp.json();
+  const rows = data.rows || [];
+  const tbody = document.getElementById("audit-body");
+  if (!rows.length) { tbody.innerHTML = '<tr><td colspan="6" class="sub">暂无记录</td></tr>'; return; }
+  tbody.innerHTML = rows
+    .map(
+      (r) =>
+        `<tr><td>${r.ts}</td><td>${r.actor}</td><td>${r.role}</td><td>${r.action}</td>
+         <td class="${r.result === "ok" ? "ok" : "bad"}">${r.result}</td><td>${r.ip}</td></tr>`
+    )
+    .join("");
+}
+
+async function tamper() {
+  const cipher = document.getElementById("tamper-input").value.trim();
+  if (!cipher) return;
+  const chars = cipher.split("");
+  const index = Math.floor(chars.length / 2);
+  chars[index] = chars[index] === "A" ? "B" : "A";
+  const { status, data } = await post("/api/crypto/decrypt", { cipher: chars.join("") });
+  const msg = document.getElementById("tamper-msg");
+  msg.innerHTML = status === 200
+    ? '<span class="ok">意外解密成功（不应发生）</span>'
+    : '<span class="bad">解密被拒绝：HTTP ' + status + " · " + (data.message || "") + "</span>";
+}
+
+loadAudit();
+</script>
+</body>
+</html>

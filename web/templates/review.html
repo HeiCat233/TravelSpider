@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}评论检索 · {{ project_name }}{% endblock %}
+{% block content %}
+<section class="toolbar">
+  <label>情感
+    <select id="filter-sentiment">
+      <option value="">全部</option>
+      <option value="positive">正面</option>
+      <option value="neutral">中性</option>
+      <option value="negative">负面</option>
+    </select>
+  </label>
+  <label>景点
+    <input id="filter-poi" type="search" placeholder="景点名称包含">
+  </label>
+  <button id="btn-query">查询</button>
+</section>
+
+<section class="panel">
+  <div class="panel-head">
+    <h3>笔记列表</h3>
+    <span class="muted" id="review-total"></span>
+  </div>
+  <div id="review-list" class="review-list"></div>
+  <div class="pager">
+    <button id="btn-prev" class="ghost">上一页</button>
+    <span id="page-info">1</span>
+    <button id="btn-next" class="ghost">下一页</button>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/review.js') }}"></script>
+{% endblock %}

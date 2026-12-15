@@ -1,0 +1,71 @@
+# 外部数据集列映射。你拿到数据集后只改这里，不用动代码。
+#
+# 用法：
+#   python main.py import --path D:/data/xxx.csv --mapping config/dataset_map.yaml --profile demo
+#
+# profile 名可自定义，import 时用 --profile 选择。下面的 demo 是模板。
+
+profiles:
+  demo:
+    # 任意说明文字，会写进 data/raw/<name>.meta.json
+    description: "模板：把任意评论表映射成项目内部 review schema"
+    encoding: "utf-8"
+    # 数据集来源标识，写进 review.source 字段
+    source: "external"
+    # 默认城市，数据里没有城市列时使用
+    default_city: "昆明"
+    # 必填列：缺任何一个直接报错退出
+    required:
+      - "text"
+    # 内部字段 -> 数据集列名。值为 null 表示该字段没有对应列，用 default 或空值。
+    columns:
+      review_id: "id"
+      poi_id: "shop_id"
+      poi_name: "shop_name"
+      city: null
+      district: null
+      category: null
+      rating: "score"
+      text: "comment"
+      date: "time"
+      url: null
+    defaults:
+      city: "昆明"
+      district: ""
+      category: "景点"
+      rating: null
+      date: ""
+    # 评分量纲：5 表示原始就是 5 分制，10 表示 10 分制需要除以 2
+    rating_scale: 5
+    # 日期解析格式，留空表示自动推断
+    date_format: ""
+
+  xhs:
+    description: "小红书文旅笔记（travel + food）"
+    encoding: "utf-8"
+    source: "xiaohongshu"
+    default_city: "云南"
+    required:
+      - "text"
+    columns:
+      review_id: "note_id"
+      poi_id: "author_hash"
+      poi_name: null
+      city: null
+      district: "province_cn"
+      category: "vertical"
+      rating: null
+      text: "post_text"
+      date: "published_at"
+      url: "note_url"
+    # 该数据集没有 POI 列，从正文中匹配 poi_alias 的标准景点名
+    poi_extract: "text_alias"
+    defaults:
+      city: "云南"
+      poi_name: "综合文旅"
+      district: "未知"
+      category: "文旅"
+      rating: null
+      date: ""
+    rating_scale: 5
+    date_format: "%Y-%m-%d"

@@ -1,0 +1,2116 @@
+{
+  "exp": "exp4_probe_set",
+  "meta": {
+    "run_id": "20261207_210204_9c329b",
+    "time": "2026-12-07 21:02:04",
+    "model": "qwen-plus",
+    "is_live": true,
+    "event_protocol": "v1",
+    "rule_version": "rule-v2",
+    "prompt_version": "v1",
+    "python": "3.11.18"
+  },
+  "summary": {
+    "n_probes": 200,
+    "n_errors": 0,
+    "aspect_P": 0.879,
+    "aspect_R": 0.888,
+    "aspect_F1": 0.884,
+    "polarity_acc": 0.978,
+    "evidence_hit": 0.997,
+    "empty_acc": 1.0,
+    "borderline_clean": 0.0,
+    "n_strict_none": 4,
+    "n_borderline_none": 4,
+    "tp": 270,
+    "fp": 37,
+    "fn": 34
+  },
+  "rows": [
+    {
+      "id": "p001",
+      "type": "single_positive",
+      "text": "这次出差，窗外能看到滇池，日出很好看。",
+      "expect": "{\"景色\": \"positive\"}",
+      "pred": "{\"景色\": \"正面\"}",
+      "hit": 1,
+      "miss": 0,
+      "extra": 0
+    },
+    {
+      "id": "p002",
+      "type": "single_positive",
+      "text": "这次出差，从阳台望出去就是山，视野开阔。",
+      "expect": "{\"景色\": \"positive\"}",
+      "pred": "{\"景色\": \"正面\"}",
+      "hit": 1,
+      "miss": 0,
+      "extra": 0
+    },
+    {
+      "id": "p003",
+      "type": "single_positive",
+      "text": "窗外能看到滇池，日出很好看。",
+      "expect": "{\"景色\": \"positive\"}",
+      "pred": "{\"景色\": \"正面\"}",
+      "hit": 1,
+      "miss": 0,
+      "extra": 0
+    },
+    {
+      "id": "p004",
+      "type": "single_negative",
+      "text": "到得比较晚，所谓湖景房其实是看停车场。",
+      "expect": "{\"景色\": \"negative\"}",
+      "pred": "{\"景色\": \"负面\"}",
+      "hit": 1,
+      "miss": 0,
+      "extra": 0
+    },
+    {
+      "id": "p005",
+      "type": "single_negative",
+      "text": "到得比较晚，窗外正对马路和工地，没什么可看的。",
+      "expect": "{\"景色\": \"negative\"}",
+      "pred": "{\"景色\": \"负面\"}",
+      "hit": 1,
+      "miss": 0,
+      "extra": 0
+    },
+    {
+      "id": "p006",
+      "type": "single_negative",
+      "text": "住了两晚，所谓湖景房其实是看停车场。",
+      "expect": "{\"景色\": \"negative\"}",
+      "pred": "{\"景色\": \"负面\"}",
+      "hit": 1,
+      "miss": 0,
+      "extra": 0
+    },
+    {
+      "id": "p007",
+      "type": "single_neutral",
+      "text": "带家人来的，窗外是普通街景。",
+      "expect": "{\"景色\": \"neutral\"}",
+      "pred": "{\"景色\": \"中性\"}",
+      "hit": 1,
+      "miss": 0,
+      "extra": 0
+    },
+    {
+      "id": "p008",
+      "type": "single_neutral",
+      "text": "带家人来的，窗外是普通街景。",
+      "expect": "{\"景色\": \"neutral\"}",
+      "pred": "{\"景色\": \"中性\"}",
+      "hit": 1,
+      "miss": 0,
+      "extra": 0
+    },
+    {
+      "id": "p009",
+      "type": "single_positive",
+      "text": "到得比较晚，房间很安静，隔音做得不错。",
+      "expect": "{\"环境\": \"positive\"}",
+      "pred": "{\"设施\": \"正面\"}",
+      "hit": 0,
+      "miss": 1,
+      "extra": 1
+    },
+    {
+      "id": "p010",
+      "type": "single_positive",
+      "text": "到得比较晚，楼道和院子都收拾得清爽。",
+      "expect": "{\"环境\": \"positive\"}",
+      "pred": "{\"环境\": \"正面\"}",
+      "hit": 1,
+      "miss": 0,
+      "extra": 0
+    },
+    {
+      "id": "p011",
+      "type": "single_positive",
+      "text": "带家人来的，房间很安静，隔音做得不错。",
+      "expect": "{\"环境\": \"positive\"}",
+      "pred": "{\"设施\": \"正面\"}",
+      "hit": 0,
+      "miss": 1,
+      "extra": 1
+    },
+    {
+      "id": "p012",
+      "type": "single_negative",
+      "text": "这次出差，隔壁说话听得一清二楚，整晚没睡好。",
+      "expect": "{\"环境\": \"negative\"}",
+      "pred": "{\"设施\": \"负面\"}",
+      "hit": 0,
+      "miss": 1,
+      "extra": 1
+    },
+    {
+      "id": "p013",
+      "type": "single_negative",
+      "text": "到得比较晚，隔壁说话听得一清二楚，整晚没睡好。",
+      "expect": "{\"环境\": \"negative\"}",
+      "pred": "{\"设施\": \"负面\"}",
+      "hit": 0,
+      "miss": 1,
+      "extra": 1
+    },
+    {
+      "id": "p014",
+      "type": "single_negative",
+      "text": "这次出差，楼下就是酒吧，吵到凌晨。",
+      "expect": "{\"环境\": \"negative\"}",
+      "pred": "{\"环境\": \"负面\"}",
+      "hit": 1,
+      "miss": 0,
+      "extra": 0
+    },
+    {
+      "id": "p015",
+      "type": "single_neutral",
+      "text": "周边是居民区，晚上八点后没什么人。",
+      "expect": "{\"环境\": \"neutral\"}",
+      "pred": "{\"环境\": \"中性\"}",
+      "hit": 1,
+      "miss": 0,
+      "extra": 0
+    },
+    {
+      "id": "p016",
+      "type": "single_neutral",
+      "text": "周边是居民区，晚上八点后没什么人。",
+      "expect": "{\"环境\": \"neutral\"}",
+      "pred": "{\"环境\": \"正面\"}",
+      "hit": 1,
+      "miss": 0,
+      "extra": 0
+    },
+    {
+      "id": "p017",
+      "type": "single_positive",
+      "text": "住了两晚，两百出头住成这样，值。",
+      "expect": "{\"价格\": \"positive\"}",
+      "pred": "{\"价格\": \"正面\"}",
+      "hit": 1,
+      "miss": 0,
+      "extra": 0
+    },
+    {
+      "id": "p018",
+      "type": "single_positive",
+      "text": "这次出差，这个价位很划算，性价比高。",
+      "expect": "{\"价格\": \"positive\"}",
+      "pred": "{\"价格\": \"正面\"}",
+      "hit": 1,
+      "miss": 0,
+      "extra": 0
+    },
+    {
+      "id": "p019",
+      "type": "single_positive",
+      "text": "两百出头住成这样，值。",
+      "expect": "{\"价格\": \"positive\"}",
+      "pred": "{\"价格\": \"正面\"}",
+      "hit": 1,
+      "miss": 0,
+      "extra": 0
+    },
+    {
+      "id": "p020",
+      "type": "single_negative",
+      "text": "带家人来的，加床还要另收钱，感觉被宰。",
+      "expect": "{\"价格\": \"negative\"}",
+      "pred": "{\"价格\": \"负面\"}",
+      "hit": 1,
+      "miss": 0,
+      "extra": 0
+    },
+    {
+      "id": "p021",
+      "type": "single_negative",
+      "text": "加床还要另收钱，感觉被宰。",
+      "expect": "{\"价格\": \"negative\"}",
+      "pred": "{\"价格\": \"负面\"}",
+      "hit": 1,
+      "miss": 0,
+      "extra": 0
+    },
+    {
+      "id": "p022",
+      "type": "single_negative",
+      "text": "住了两晚，一晚六百多，明显偏贵。",
+      "expect": "{\"价格\": \"negative\"}",
+      "pred": "{\"价格\": \"负面\"}",
+      "hit": 1,
+      "miss": 0,
+      "extra": 0
+    },
+    {
+      "id": "p023",
+      "type": "single_neutral",
+      "text": "住了两晚，房价大概三百出头一晚。",
+      "expect": "{\"价格\": \"neutral\"}",
+      "pred": "{\"价格\": \"中性\"}",
+      "hit": 1,
+      "miss": 0,
+      "extra": 0
+    },
+    {
+      "id": "p024",
+      "type": "single_neutral",
+      "text": "房价大概三百出头一晚。",
+      "expect": "{\"价格\": \"neutral\"}",
+      "pred": "{\"价格\": \"中性\"}",
+      "hit": 1,
+      "miss": 0,
+      "extra": 0
+    },
+    {
+      "id": "p025",
+      "type": "single_positive",
+      "text": "离地铁站走路五分钟，很方便。",
+      "expect": "{\"交通\": \"positive\"}",
+      "pred": "{\"交通\": \"正面\"}",
+      "hit": 1,
+      "miss": 0,
+      "extra": 0
+    },
+    {
+      "id": "p026",
+      "type": "single_positive",
+      "text": "离地铁站走路五分钟，很方便。",
+      "expect": "{\"交通\": \"positive\"}",
+      "pred": "{\"交通\": \"正面\"}",
+      "hit": 1,
+      "miss": 0,
+      "extra": 0
+    },
+    {
+      "id": "p027",
+      "type": "single_positive",
+      "text": "到得比较晚，出门就是公交站，去市区很顺。",
+      "expect": "{\"交通\": \"positive\"}",
+      "pred": "{\"交通\": \"正面\"}",
+      "hit": 1,
+      "miss": 0,
+      "extra": 0
+    },
+    {
+      "id": "p028",
+      "type": "single_negative",
+      "text": "位置太偏，打车半小时都打不到。",
+      "expect": "{\"交通\": \"negative\"}",
+      "pred": "{\"交通\": \"负面\"}",
+      "hit": 1,
+      "miss": 0,
+      "extra": 0
+    },
+    {
+      "id": "p029",
+      "type": "single_negative",
+      "text": "住了两晚，导航都找不到，绕了两圈。",
+      "expect": "{\"交通\": \"negative\"}",
+      "pred": "{\"交通\": \"负面\"}",
+      "hit": 1,
+      "miss": 0,
+      "extra": 0
+    },
+    {
+      "id": "p030",
+      "type": "single_negative",
+      "text": "这次出差，导航都找不到，绕了两圈。",
+      "expect": "{\"交通\": \"negative\"}",
+      "pred": "{\"交通\": \"负面\"}",
+      "hit": 1,
+      "miss": 0,
+      "extra": 0
+    },
+    {
+      "id": "p031",
+      "type": "single_neutral",
+      "text": "带家人来的，在环城南路附近，坐车十分钟到。",
+      "expect": "{\"交通\": \"neutral\"}",
+      "pred": "{\"交通\": \"正面\"}",
+      "hit": 1,
+      "miss": 0,
+      "extra": 0
+    },
+    {
+      "id": "p032",
+      "type": "single_neutral",
+      "text": "这次出差，在环城南路附近，坐车十分钟到。",
+      "expect": "{\"交通\": \"neutral\"}",
+      "pred": "{\"交通\": \"正面\"}",
+      "hit": 1,
+      "miss": 0,
+      "extra": 0
+    },
+    {
+      "id": "p033",
+      "type": "single_positive",
+      "text": "前台很热情，还帮我们提前办了入住。",
+      "expect": "{\"服务\": \"positive\"}",
+      "pred": "{\"服务\": \"正面\"}",
+      "hit": 1,
+      "miss": 0,
+      "extra": 0
+    },
+    {
+      "id": "p034",
+      "type": "single_positive",
+      "text": "带家人来的，前台很热情，还帮我们提前办了入住。",
+      "expect": "{\"服务\": \"positive\"}",
+      "pred": "{\"服务\": \"正面\"}",
+      "hit": 1,
+      "miss": 0,
+      "extra": 0
+    },
+    {
+      "id": "p035",
+      "type": "single_positive",
+      "text": "到得比较晚，前台很热情，还帮我们提前办了入住。",
+      "expect": "{\"服务\": \"positive\"}",
+      "pred": "{\"服务\": \"正面\"}",
+      "hit": 1,
+      "miss": 0,
+      "extra": 0
+    },
+    {
+      "id": "p036",
+      "type": "single_negative",
+      "text": "前台爱答不理，问三句答一句。",
+      "expect": "{\"服务\": \"negative\"}",
+      "pred": "{\"服务\": \"负面\"}",
+      "hit": 1,
+      "miss": 0,
+      "extra": 0
+    },
+    {
+      "id": "p037",
+      "type": "single_negative",
+      "text": "住了两晚，前台爱答不理，问三句答一句。",
+      "expect": "{\"服务\": \"negative\"}",
+      "pred": "{\"服务\": \"负面\"}",
+      "hit": 1,
+      "miss": 0,
+      "extra": 0
+    },
+    {
+      "id": "p038",
+      "type": "single_negative",
+      "text": "住了两晚，退房时多收了钱，解释也不给。",
+      "expect": "{\"服务\": \"negative\"}",
+      "pred": "{\"服务\": \"负面\"}",
+      "hit": 1,
+      "miss": 0,
+      "extra": 0
+    },
+    {
+      "id": "p039",
+      "type": "single_neutral",
+      "text": "带家人来的，办入住用了十来分钟。",
+      "expect": "{\"服务\": \"neutral\"}",
+      "pred": "{\"服务\": \"中性\"}",
+      "hit": 1,
+      "miss": 0,
+      "extra": 0
+    },
+    {
+      "id": "p040",
+      "type": "single_neutral",
+      "text": "住了两晚，办入住用了十来分钟。",
+      "expect": "{\"服务\": \"neutral\"}",
+      "pred": "{\"服务\": \"负面\"}",
+      "hit": 1,
+      "miss": 0,
+      "extra": 0
+    },
+    {
+      "id": "p041",
+      "type": "single_positive",
+      "text": "到得比较晚，床单很干净，浴室没有异味。",
+      "expect": "{\"卫生\": \"positive\"}",
+      "pred": "{\"卫生\": \"正面\"}",
+      "hit": 1,
+      "miss": 0,
+      "extra": 0
+    },
+    {
+      "id": "p042",
+      "type": "single_positive",
+      "text": "这次出差，卫生间擦得发亮，毛巾是新的。",
+      "expect": "{\"卫生\": \"positive\"}",
+      "pred": "{\"卫生\": \"正面\"}",
+      "hit": 1,
+      "miss": 0,
+      "extra": 0
+    },
+    {
+      "id": "p043",
+      "type": "single_positive",
+      "text": "到得比较晚，床单很干净，浴室没有异味。",
+      "expect": "{\"卫生\": \"positive\"}",
+      "pred": "{\"卫生\": \"正面\"}",
+      "hit": 1,
+      "miss": 0,
+      "extra": 0
+    },
+    {
+      "id": "p044",
+      "type": "single_negative",
+      "text": "这次出差，地毯上有头发，杯子有水垢。",
+      "expect": "{\"卫生\": \"negative\"}",
+      "pred": "{\"卫生\": \"负面\"}",
+      "hit": 1,
+      "miss": 0,
+      "extra": 0
+    },
+    {
+      "id": "p045",
+      "type": "single_negative",
+      "text": "带家人来的，地毯上有头发，杯子有水垢。",
+      "expect": "{\"卫生\": \"negative\"}",
+      "pred": "{\"卫生\": \"负面\"}",
+      "hit": 1,
+      "miss": 0,
+      "extra": 0
+    },
+    {
+      "id": "p046",
+      "type": "single_negative",
+      "text": "住了两晚，毛巾上有污渍，卫生间一股味道。",
+      "expect": "{\"卫生\": \"negative\"}",
+      "pred": "{\"卫生\": \"负面\"}",
+      "hit": 1,
+      "miss": 0,
+      "extra": 0
+    },
+    {
+      "id": "p047",
+      "type": "single_neutral",
+      "text": "带家人来的，每天有人来打扫一次。",
+      "expect": "{\"卫生\": \"neutral\"}",
+      "pred": "{\"服务\": \"正面\"}",
+      "hit": 0,
+      "miss": 1,
+      "extra": 1
+    },
+    {
+      "id": "p048",
+      "type": "single_neutral",
+      "text": "到得比较晚，每天有人来打扫一次。",
+      "expect": "{\"卫生\": \"neutral\"}",
+      "pred": "{\"卫生\": \"中性\"}",
+      "hit": 1,
+      "miss": 0,
+      "extra": 0
+    },
+    {
+      "id": "p049",
+      "type": "single_positive",
+      "text": "办理入住几乎没排队。",
+      "expect": "{\"排队\": \"positive\"}",
+      "pred": "{\"排队\": \"正面\"}",
+      "hit": 1,
+      "miss": 0,
+      "extra": 0
+    },
+    {
+      "id": "p050",
+      "type": "single_positive",
+      "text": "退房刷一下就走了，很快。",
+      "expect": "{\"排队\": \"positive\"}",
+      "pred": "{\"服务\": \"正面\"}",
+      "hit": 0,
+      "miss": 1,
+      "extra": 1
+    },
+    {
+      "id": "p051",
+      "type": "single_positive",
+      "text": "住了两晚，退房刷一下就走了，很快。",
+      "expect": "{\"排队\": \"positive\"}",
+      "pred": "{\"服务\": \"正面\"}",
+      "hit": 0,
+      "miss": 1,
+      "extra": 1
+    },
+    {
+      "id": "p052",
+      "type": "single_negative",
+      "text": "带家人来的，办入住排了四十分钟。",
+      "expect": "{\"排队\": \"negative\"}",
+      "pred": "{\"排队\": \"负面\"}",
+      "hit": 1,
+      "miss": 0,
+      "extra": 0
+    },
+    {
+      "id": "p053",
+      "type": "single_negative",
+      "text": "带家人来的，前台只有一个人，队伍排到门口。",
+      "expect": "{\"排队\": \"negative\"}",
+      "pred": "{\"服务\": \"负面\", \"排队\": \"负面\"}",
+      "hit": 1,
+      "miss": 0,
+      "extra": 1
+    },
+    {
+      "id": "p054",
+      "type": "single_negative",
+      "text": "住了两晚，前台只有一个人，队伍排到门口。",
+      "expect": "{\"排队\": \"negative\"}",
+      "pred": "{\"服务\": \"负面\"}",
+      "hit": 0,
+      "miss": 1,
+      "extra": 1
+    },
+    {
+      "id": "p055",
+      "type": "single_neutral",
+      "text": "前台有三四个人在等。",
+      "expect": "{\"排队\": \"neutral\"}",
+      "pred": "{\"排队\": \"中性\"}",
+      "hit": 1,
+      "miss": 0,
+      "extra": 0
+    },
+    {
+      "id": "p056",
+      "type": "single_neutral",
+      "text": "带家人来的，前台有三四个人在等。",
+      "expect": "{\"排队\": \"neutral\"}",
+      "pred": "{\"服务\": \"中性\"}",
+      "hit": 0,
+      "miss": 1,
+      "extra": 1
+    },
+    {
+      "id": "p057",
+      "type": "single_positive",
+      "text": "到得比较晚，房间设备很新，插座够用。",
+      "expect": "{\"设施\": \"positive\"}",
+      "pred": "{\"设施\": \"正面\"}",
+      "hit": 1,
+      "miss": 0,
+      "extra": 0
+    },
+    {
+      "id": "p058",
+      "type": "single_positive",
+      "text": "住了两晚，房间设备很新，插座够用。",
+      "expect": "{\"设施\": \"positive\"}",
+      "pred": "{\"设施\": \"正面\"}",
+      "hit": 1,
+      "miss": 0,
+      "extra": 0
+    },
+    {
+      "id": "p059",
+      "type": "single_positive",
+      "text": "空调热水都好用，网络也快。",
+      "expect": "{\"设施\": \"positive\"}",
+      "pred": "{\"设施\": \"正面\"}",
+      "hit": 1,
+      "miss": 0,
+      "extra": 0
+    },
+    {
+      "id": "p060",
+      "type": "single_negative",
+      "text": "这次出差，淋浴头堵了，电梯还老坏。",
+      "expect": "{\"设施\": \"negative\"}",
+      "pred": "{\"设施\": \"负面\"}",
+      "hit": 1,
+      "miss": 0,
+      "extra": 0
+    },
+    {
+      "id": "p061",
+      "type": "single_negative",
+      "text": "住了两晚，淋浴头堵了，电梯还老坏。",
+      "expect": "{\"设施\": \"negative\"}",
+      "pred": "{\"设施\": \"负面\"}",
+      "hit": 1,
+      "miss": 0,
+      "extra": 0
+    },
+    {
+      "id": "p062",
+      "type": "single_negative",
+      "text": "空调不制冷，热水半天不来。",
+      "expect": "{\"设施\": \"negative\"}",
+      "pred": "{\"设施\": \"负面\"}",
+      "hit": 1,
+      "miss": 0,
+      "extra": 0
+    },
+    {
+      "id": "p063",
+      "type": "single_neutral",
+      "text": "房间配了空调和电视。",
+      "expect": "{\"设施\": \"neutral\"}",
+      "pred": "{\"设施\": \"正面\"}",
+      "hit": 1,
+      "miss": 0,
+      "extra": 0
+    },
+    {
+      "id": "p064",
+      "type": "single_neutral",
+      "text": "这次出差，房间配了空调和电视。",
+      "expect": "{\"设施\": \"neutral\"}",
+      "pred": "{\"设施\": \"正面\"}",
+      "hit": 1,
+      "miss": 0,
+      "extra": 0
+    },
+    {
+      "id": "p065",
+      "type": "single_positive",
+      "text": "这次出差，早餐种类多，米线很好吃。",
+      "expect": "{\"餐饮\": \"positive\"}",
+      "pred": "{\"餐饮\": \"正面\"}",
+      "hit": 1,
+      "miss": 0,
+      "extra": 0
+    },
+    {
+      "id": "p066",
+      "type": "single_positive",
+      "text": "餐厅的汽锅鸡味道正。",
+      "expect": "{\"餐饮\": \"positive\"}",
+      "pred": "{\"餐饮\": \"正面\"}",
+      "hit": 1,
+      "miss": 0,
+      "extra": 0
+    },
+    {
+      "id": "p067",
+      "type": "single_positive",
+      "text": "这次出差，餐厅的汽锅鸡味道正。",
+      "expect": "{\"餐饮\": \"positive\"}",
+      "pred": "{\"餐饮\": \"正面\"}",
+      "hit": 1,
+      "miss": 0,
+      "extra": 0
+    },
+    {
+      "id": "p068",
+      "type": "single_negative",
+      "text": "这次出差，餐厅上菜慢，菜也偏咸。",
+      "expect": "{\"餐饮\": \"negative\"}",
+      "pred": "{\"餐饮\": \"负面\"}",
+      "hit": 1,
+      "miss": 0,
+      "extra": 0
+    },
+    {
+      "id": "p069",
+      "type": "single_negative",
+      "text": "早餐很凑合，粥是凉的。",
+      "expect": "{\"餐饮\": \"negative\"}",
+      "pred": "{\"餐饮\": \"负面\"}",
+      "hit": 1,
+      "miss": 0,
+      "extra": 0
+    },
+    {
+      "id": "p070",
+      "type": "single_negative",
+      "text": "餐厅上菜慢，菜也偏咸。",
+      "expect": "{\"餐饮\": \"negative\"}",
+      "pred": "{\"餐饮\": \"负面\"}",
+      "hit": 1,
+      "miss": 0,
+      "extra": 0
+    },
+    {
+      "id": "p071",
+      "type": "single_neutral",
+      "text": "含早餐，七点开餐。",
+      "expect": "{\"餐饮\": \"neutral\"}",
+      "pred": "{\"餐饮\": \"中性\"}",
+      "hit": 1,
+      "miss": 0,
+      "extra": 0
+    },
+    {
+      "id": "p072",
+      "type": "single_neutral",
+      "text": "带家人来的，含早餐，七点开餐。",
+      "expect": "{\"餐饮\": \"neutral\"}",
+      "pred": "{\"餐饮\": \"中性\"}",
+      "hit": 1,
+      "miss": 0,
+      "extra": 0
+    },
+    {
+      "id": "p073",
+      "type": "negation",
+      "text": "房间一点都不吵，睡得挺踏实。",
+      "expect": "{\"环境\": \"positive\"}",
+      "pred": "{\"设施\": \"正面\"}",
+      "hit": 0,
+      "miss": 1,
+      "extra": 1
+    },
+    {
+      "id": "p074",
+      "type": "negation",
+      "text": "带家人来的，毛巾不脏，卫生间也没有怪味。",
+      "expect": "{\"卫生\": \"positive\"}",
+      "pred": "{\"卫生\": \"正面\"}",
+      "hit": 1,
+      "miss": 0,
+      "extra": 0
+    },
+    {
+      "id": "p075",
+      "type": "negation",
+      "text": "到得比较晚，这个价格不算贵。",
+      "expect": "{\"价格\": \"positive\"}",
+      "pred": "{\"价格\": \"正面\"}",
+      "hit": 1,
+      "miss": 0,
+      "extra": 0
+    },
+    {
+      "id": "p076",
+      "type": "negation",
+      "text": "带家人来的，离地铁不算远，走过去十分钟。",
+      "expect": "{\"交通\": \"positive\"}",
+      "pred": "{\"交通\": \"正面\"}",
+      "hit": 1,
+      "miss": 0,
+      "extra": 0
+    },
+    {
+      "id": "p077",
+      "type": "negation",
+      "text": "到得比较晚，设施不算旧，空调热水都能用。",
+      "expect": "{\"设施\": \"positive\"}",
+      "pred": "{\"设施\": \"正面\"}",
+      "hit": 1,
+      "miss": 0,
+      "extra": 0
+    },
+    {
+      "id": "p078",
+      "type": "negation",
+      "text": "这次出差，前台态度不冷淡，问什么都答。",
+      "expect": "{\"服务\": \"positive\"}",
+      "pred": "{\"服务\": \"正面\"}",
+      "hit": 1,
+      "miss": 0,
+      "extra": 0
+    },
+    {
+      "id": "p079",
+      "type": "negation",
+      "text": "到得比较晚，早餐不算差，米线还热乎。",
+      "expect": "{\"餐饮\": \"positive\"}",
+      "pred": "{\"餐饮\": \"正面\"}",
+      "hit": 1,
+      "miss": 0,
+      "extra": 0
+    },
+    {
+      "id": "p080",
+      "type": "negation",
+      "text": "带家人来的，窗外景色不差，能看到山。",
+      "expect": "{\"景色\": \"positive\"}",
+      "pred": "{\"景色\": \"正面\"}",
+      "hit": 1,
+      "miss": 0,
+      "extra": 0
+    },
+    {
+      "id": "p081",
+      "type": "multi",
+      "text": "这次出差，前台很热情，还帮我们提前办了入住，不过房间设备很新，插座够用。",
+      "expect": "{\"服务\": \"positive\", \"设施\": \"positive\"}",
+      "pred": "{\"服务\": \"正面\", \"设施\": \"正面\"}",
+      "hit": 2,
+      "miss": 0,
+      "extra": 0
+    },
+    {
+      "id": "p082",
+      "type": "multi",
+      "text": "隔壁说话听得一清二楚，整晚没睡好，不过卫生间擦得发亮，毛巾是新的。",
+      "expect": "{\"环境\": \"negative\", \"卫生\": \"positive\"}",
+      "pred": "{\"设施\": \"负面\", \"卫生\": \"正面\"}",
+      "hit": 1,
+      "miss": 1,
+      "extra": 1
+    },
+    {
+      "id": "p083",
+      "type": "multi",
+      "text": "带家人来的，前台只有一个人，队伍排到门口，不过床单很干净，浴室没有异味。",
+      "expect": "{\"排队\": \"negative\", \"卫生\": \"positive\"}",
+      "pred": "{\"服务\": \"负面\", \"卫生\": \"正面\"}",
+      "hit": 1,
+      "miss": 1,
+      "extra": 1
+    },
+    {
+      "id": "p084",
+      "type": "multi",
+      "text": "住了两晚，窗外能看到滇池，日出很好看，不过空调热水都好用，网络也快。",
+      "expect": "{\"景色\": \"positive\", \"设施\": \"positive\"}",
+      "pred": "{\"景色\": \"正面\", \"设施\": \"正面\"}",
+      "hit": 2,
+      "miss": 0,
+      "extra": 0
+    },
+    {
+      "id": "p085",
+      "type": "multi",
+      "text": "到得比较晚，楼道和院子都收拾得清爽，不过毛巾上有污渍，卫生间一股味道。",
+      "expect": "{\"环境\": \"positive\", \"卫生\": \"negative\"}",
+      "pred": "{\"卫生\": \"负面\"}",
+      "hit": 1,
+      "miss": 1,
+      "extra": 0
+    },
+    {
+      "id": "p086",
+      "type": "multi",
+      "text": "带家人来的，淋浴头堵了，电梯还老坏，不过办入住排了四十分钟。",
+      "expect": "{\"设施\": \"negative\", \"排队\": \"negative\"}",
+      "pred": "{\"设施\": \"负面\", \"排队\": \"负面\"}",
+      "hit": 2,
+      "miss": 0,
+      "extra": 0
+    },
+    {
+      "id": "p087",
+      "type": "multi",
+      "text": "带家人来的，出门就是公交站，去市区很顺，不过退房时多收了钱，解释也不给。",
+      "expect": "{\"交通\": \"positive\", \"服务\": \"negative\"}",
+      "pred": "{\"交通\": \"正面\", \"服务\": \"负面\"}",
+      "hit": 2,
+      "miss": 0,
+      "extra": 0
+    },
+    {
+      "id": "p088",
+      "type": "multi",
+      "text": "地毯上有头发，杯子有水垢，不过房间很安静，隔音做得不错。",
+      "expect": "{\"卫生\": \"negative\", \"环境\": \"positive\"}",
+      "pred": "{\"卫生\": \"负面\", \"环境\": \"正面\", \"设施\": \"正面\"}",
+      "hit": 2,
+      "miss": 0,
+      "extra": 1
+    },
+    {
+      "id": "p089",
+      "type": "multi",
+      "text": "到得比较晚，出门就是公交站，去市区很顺，不过从阳台望出去就是山，视野开阔。",
+      "expect": "{\"交通\": \"positive\", \"景色\": \"positive\"}",
+      "pred": "{\"交通\": \"正面\", \"景色\": \"正面\"}",
+      "hit": 2,
+      "miss": 0,
+      "extra": 0
+    },
+    {
+      "id": "p090",
+      "type": "multi",
+      "text": "到得比较晚，行李员主动帮拿箱子，态度好，不过房间很安静，隔音做得不错。",
+      "expect": "{\"服务\": \"positive\", \"环境\": \"positive\"}",
+      "pred": "{\"服务\": \"正面\", \"设施\": \"正面\"}",
+      "hit": 1,
+      "miss": 1,
+      "extra": 1
+    },
+    {
+      "id": "p091",
+      "type": "multi",
+      "text": "住了两晚，早餐种类多，米线很好吃，不过位置太偏，打车半小时都打不到。",
+      "expect": "{\"餐饮\": \"positive\", \"交通\": \"negative\"}",
+      "pred": "{\"餐饮\": \"正面\", \"交通\": \"负面\"}",
+      "hit": 2,
+      "miss": 0,
+      "extra": 0
+    },
+    {
+      "id": "p092",
+      "type": "multi",
+      "text": "住了两晚，离地铁站走路五分钟，很方便，不过窗外正对马路和工地，没什么可看的。",
+      "expect": "{\"交通\": \"positive\", \"景色\": \"negative\"}",
+      "pred": "{\"交通\": \"正面\", \"景色\": \"负面\"}",
+      "hit": 2,
+      "miss": 0,
+      "extra": 0
+    },
+    {
+      "id": "p093",
+      "type": "multi",
+      "text": "带家人来的，空调热水都好用，网络也快，不过所谓湖景房其实是看停车场。",
+      "expect": "{\"设施\": \"positive\", \"景色\": \"negative\"}",
+      "pred": "{\"设施\": \"正面\", \"景色\": \"负面\"}",
+      "hit": 2,
+      "miss": 0,
+      "extra": 0
+    },
+    {
+      "id": "p094",
+      "type": "multi",
+      "text": "到得比较晚，一晚六百多，明显偏贵，不过所谓湖景房其实是看停车场。",
+      "expect": "{\"价格\": \"negative\", \"景色\": \"negative\"}",
+      "pred": "{\"价格\": \"负面\", \"景色\": \"负面\"}",
+      "hit": 2,
+      "miss": 0,
+      "extra": 0
+    },
+    {
+      "id": "p095",
+      "type": "multi",
+      "text": "隔壁说话听得一清二楚，整晚没睡好，不过离地铁站走路五分钟，很方便。",
+      "expect": "{\"环境\": \"negative\", \"交通\": \"positive\"}",
+      "pred": "{\"设施\": \"负面\", \"交通\": \"正面\"}",
+      "hit": 1,
+      "miss": 1,
+      "extra": 1
+    },
+    {
+      "id": "p096",
+      "type": "multi",
+      "text": "到得比较晚，淋浴头堵了，电梯还老坏，不过这个价位很划算，性价比高。",
+      "expect": "{\"设施\": \"negative\", \"价格\": \"positive\"}",
+      "pred": "{\"设施\": \"负面\", \"价格\": \"正面\"}",
+      "hit": 2,
+      "miss": 0,
+      "extra": 0
+    },
+    {
+      "id": "p097",
+      "type": "multi",
+      "text": "住了两晚，卫生间擦得发亮，毛巾是新的，不过退房刷一下就走了，很快。",
+      "expect": "{\"卫生\": \"positive\", \"排队\": \"positive\"}",
+      "pred": "{\"卫生\": \"正面\", \"服务\": \"正面\"}",
+      "hit": 1,
+      "miss": 1,
+      "extra": 1
+    },
+    {
+      "id": "p098",
+      "type": "multi",
+      "text": "到得比较晚，餐厅上菜慢，菜也偏咸，不过退房时多收了钱，解释也不给。",
+      "expect": "{\"餐饮\": \"negative\", \"服务\": \"negative\"}",
+      "pred": "{\"餐饮\": \"负面\", \"服务\": \"负面\"}",
+      "hit": 2,
+      "miss": 0,
+      "extra": 0
+    },
+    {
+      "id": "p099",
+      "type": "multi",
+      "text": "住了两晚，毛巾上有污渍，卫生间一股味道，不过房间设备很新，插座够用。",
+      "expect": "{\"卫生\": \"negative\", \"设施\": \"positive\"}",
+      "pred": "{\"卫生\": \"负面\", \"设施\": \"正面\"}",
+      "hit": 2,
+      "miss": 0,
+      "extra": 0
+    },
+    {
+      "id": "p100",
+      "type": "multi",
+      "text": "这次出差，前台很热情，还帮我们提前办了入住，不过床单很干净，浴室没有异味。",
+      "expect": "{\"服务\": \"positive\", \"卫生\": \"positive\"}",
+      "pred": "{\"服务\": \"正面\", \"卫生\": \"正面\"}",
+      "hit": 2,
+      "miss": 0,
+      "extra": 0
+    },
+    {
+      "id": "p101",
+      "type": "multi",
+      "text": "前台很热情，还帮我们提前办了入住，不过出门就是公交站，去市区很顺。",
+      "expect": "{\"服务\": \"positive\", \"交通\": \"positive\"}",
+      "pred": "{\"服务\": \"正面\", \"交通\": \"正面\"}",
+      "hit": 2,
+      "miss": 0,
+      "extra": 0
+    },
+    {
+      "id": "p102",
+      "type": "multi",
+      "text": "到得比较晚，退房时多收了钱，解释也不给，不过出门就是公交站，去市区很顺。",
+      "expect": "{\"服务\": \"negative\", \"交通\": \"positive\"}",
+      "pred": "{\"价格\": \"负面\", \"交通\": \"正面\"}",
+      "hit": 1,
+      "miss": 1,
+      "extra": 1
+    },
+    {
+      "id": "p103",
+      "type": "multi",
+      "text": "这次出差，两百出头住成这样，值，不过隔壁说话听得一清二楚，整晚没睡好。",
+      "expect": "{\"价格\": \"positive\", \"环境\": \"negative\"}",
+      "pred": "{\"价格\": \"正面\", \"设施\": \"负面\"}",
+      "hit": 1,
+      "miss": 1,
+      "extra": 1
+    },
+    {
+      "id": "p104",
+      "type": "multi",
+      "text": "到得比较晚，地毯上有头发，杯子有水垢，不过一晚六百多，明显偏贵。",
+      "expect": "{\"卫生\": \"negative\", \"价格\": \"negative\"}",
+      "pred": "{\"卫生\": \"负面\", \"价格\": \"负面\"}",
+      "hit": 2,
+      "miss": 0,
+      "extra": 0
+    },
+    {
+      "id": "p105",
+      "type": "multi",
+      "text": "卫生间擦得发亮，毛巾是新的，不过前台爱答不理，问三句答一句。",
+      "expect": "{\"卫生\": \"positive\", \"服务\": \"negative\"}",
+      "pred": "{\"卫生\": \"正面\", \"服务\": \"负面\"}",
+      "hit": 2,
+      "miss": 0,
+      "extra": 0
+    },
+    {
+      "id": "p106",
+      "type": "multi",
+      "text": "地毯上有头发，杯子有水垢，不过房间很安静，隔音做得不错。",
+      "expect": "{\"卫生\": \"negative\", \"环境\": \"positive\"}",
+      "pred": "{\"卫生\": \"负面\", \"环境\": \"正面\"}",
+      "hit": 2,
+      "miss": 0,
+      "extra": 0
+    },
+    {
+      "id": "p107",
+      "type": "multi",
+      "text": "住了两晚，床单很干净，浴室没有异味，不过淋浴头堵了，电梯还老坏。",
+      "expect": "{\"卫生\": \"positive\", \"设施\": \"negative\"}",
+      "pred": "{\"卫生\": \"正面\", \"设施\": \"负面\"}",
+      "hit": 2,
+      "miss": 0,
+      "extra": 0
+    },
+    {
+      "id": "p108",
+      "type": "multi",
+      "text": "住了两晚，前台很热情，还帮我们提前办了入住，不过窗外能看到滇池，日出很好看。",
+      "expect": "{\"服务\": \"positive\", \"景色\": \"positive\"}",
+      "pred": "{\"服务\": \"正面\", \"景色\": \"正面\"}",
+      "hit": 2,
+      "miss": 0,
+      "extra": 0
+    },
+    {
+      "id": "p109",
+      "type": "multi",
+      "text": "住了两晚，办理入住几乎没排队，不过导航都找不到，绕了两圈。",
+      "expect": "{\"排队\": \"positive\", \"交通\": \"negative\"}",
+      "pred": "{\"排队\": \"正面\", \"交通\": \"负面\"}",
+      "hit": 2,
+      "miss": 0,
+      "extra": 0
+    },
+    {
+      "id": "p110",
+      "type": "multi",
+      "text": "住了两晚，退房刷一下就走了，很快，不过所谓湖景房其实是看停车场。",
+      "expect": "{\"排队\": \"positive\", \"景色\": \"negative\"}",
+      "pred": "{\"服务\": \"正面\", \"景色\": \"负面\"}",
+      "hit": 1,
+      "miss": 1,
+      "extra": 1
+    },
+    {
+      "id": "p111",
+      "type": "multi",
+      "text": "所谓湖景房其实是看停车场，不过毛巾上有污渍，卫生间一股味道。",
+      "expect": "{\"景色\": \"negative\", \"卫生\": \"negative\"}",
+      "pred": "{\"景色\": \"负面\", \"卫生\": \"负面\"}",
+      "hit": 2,
+      "miss": 0,
+      "extra": 0
+    },
+    {
+      "id": "p112",
+      "type": "multi",
+      "text": "住了两晚，导航都找不到，绕了两圈，不过楼道和院子都收拾得清爽。",
+      "expect": "{\"交通\": \"negative\", \"环境\": \"positive\"}",
+      "pred": "{\"交通\": \"负面\", \"环境\": \"正面\"}",
+      "hit": 2,
+      "miss": 0,
+      "extra": 0
+    },
+    {
+      "id": "p113",
+      "type": "multi",
+      "text": "带家人来的，出门就是公交站，去市区很顺，不过餐厅上菜慢，菜也偏咸。",
+      "expect": "{\"交通\": \"positive\", \"餐饮\": \"negative\"}",
+      "pred": "{\"交通\": \"正面\", \"餐饮\": \"负面\"}",
+      "hit": 2,
+      "miss": 0,
+      "extra": 0
+    },
+    {
+      "id": "p114",
+      "type": "multi",
+      "text": "退房时多收了钱，解释也不给，不过办理入住几乎没排队。",
+      "expect": "{\"服务\": \"negative\", \"排队\": \"positive\"}",
+      "pred": "{\"服务\": \"负面\", \"排队\": \"正面\"}",
+      "hit": 2,
+      "miss": 0,
+      "extra": 0
+    },
+    {
+      "id": "p115",
+      "type": "multi",
+      "text": "到得比较晚，加床还要另收钱，感觉被宰，不过退房刷一下就走了，很快。",
+      "expect": "{\"价格\": \"negative\", \"排队\": \"positive\"}",
+      "pred": "{\"价格\": \"负面\", \"服务\": \"正面\"}",
+      "hit": 1,
+      "miss": 1,
+      "extra": 1
+    },
+    {
+      "id": "p116",
+      "type": "multi",
+      "text": "餐厅的汽锅鸡味道正，不过出门就是公交站，去市区很顺。",
+      "expect": "{\"餐饮\": \"positive\", \"交通\": \"positive\"}",
+      "pred": "{\"餐饮\": \"正面\", \"交通\": \"正面\"}",
+      "hit": 2,
+      "miss": 0,
+      "extra": 0
+    },
+    {
+      "id": "p117",
+      "type": "multi",
+      "text": "带家人来的，离地铁站走路五分钟，很方便，不过这个价位很划算，性价比高。",
+      "expect": "{\"交通\": \"positive\", \"价格\": \"positive\"}",
+      "pred": "{\"交通\": \"正面\", \"价格\": \"正面\"}",
+      "hit": 2,
+      "miss": 0,
+      "extra": 0
+    },
+    {
+      "id": "p118",
+      "type": "multi",
+      "text": "这次出差，退房刷一下就走了，很快，不过两百出头住成这样，值。",
+      "expect": "{\"排队\": \"positive\", \"价格\": \"positive\"}",
+      "pred": "{\"服务\": \"正面\", \"价格\": \"正面\"}",
+      "hit": 1,
+      "miss": 1,
+      "extra": 1
+    },
+    {
+      "id": "p119",
+      "type": "multi",
+      "text": "带家人来的，从阳台望出去就是山，视野开阔，不过卫生间擦得发亮，毛巾是新的。",
+      "expect": "{\"景色\": \"positive\", \"卫生\": \"positive\"}",
+      "pred": "{\"景色\": \"正面\", \"卫生\": \"正面\"}",
+      "hit": 2,
+      "miss": 0,
+      "extra": 0
+    },
+    {
+      "id": "p120",
+      "type": "multi",
+      "text": "住了两晚，餐厅上菜慢，菜也偏咸，不过行李员主动帮拿箱子，态度好。",
+      "expect": "{\"餐饮\": \"negative\", \"服务\": \"positive\"}",
+      "pred": "{\"餐饮\": \"负面\", \"服务\": \"正面\"}",
+      "hit": 2,
+      "miss": 0,
+      "extra": 0
+    },
+    {
+      "id": "p121",
+      "type": "multi",
+      "text": "带家人来的，这个价位很划算，性价比高，不过床单很干净，浴室没有异味。",
+      "expect": "{\"价格\": \"positive\", \"卫生\": \"positive\"}",
+      "pred": "{\"价格\": \"正面\", \"卫生\": \"正面\"}",
+      "hit": 2,
+      "miss": 0,
+      "extra": 0
+    },
+    {
+      "id": "p122",
+      "type": "multi",
+      "text": "到得比较晚，卫生间擦得发亮，毛巾是新的，不过空调不制冷，热水半天不来。",
+      "expect": "{\"卫生\": \"positive\", \"设施\": \"negative\"}",
+      "pred": "{\"卫生\": \"正面\", \"设施\": \"负面\"}",
+      "hit": 2,
+      "miss": 0,
+      "extra": 0
+    },
+    {
+      "id": "p123",
+      "type": "multi",
+      "text": "这次出差，行李员主动帮拿箱子，态度好，不过房间设备很新，插座够用。",
+      "expect": "{\"服务\": \"positive\", \"设施\": \"positive\"}",
+      "pred": "{\"服务\": \"正面\", \"设施\": \"正面\"}",
+      "hit": 2,
+      "miss": 0,
+      "extra": 0
+    },
+    {
+      "id": "p124",
+      "type": "multi",
+      "text": "带家人来的，餐厅上菜慢，菜也偏咸，不过卫生间擦得发亮，毛巾是新的。",
+      "expect": "{\"餐饮\": \"negative\", \"卫生\": \"positive\"}",
+      "pred": "{\"餐饮\": \"负面\", \"卫生\": \"正面\"}",
+      "hit": 2,
+      "miss": 0,
+      "extra": 0
+    },
+    {
+      "id": "p125",
+      "type": "multi",
+      "text": "到得比较晚，办入住排了四十分钟，不过窗外正对马路和工地，没什么可看的。",
+      "expect": "{\"排队\": \"negative\", \"景色\": \"negative\"}",
+      "pred": "{\"排队\": \"负面\", \"景色\": \"负面\"}",
+      "hit": 2,
+      "miss": 0,
+      "extra": 0
+    },
+    {
+      "id": "p126",
+      "type": "multi",
+      "text": "住了两晚，从阳台望出去就是山，视野开阔，不过房间设备很新，插座够用。",
+      "expect": "{\"景色\": \"positive\", \"设施\": \"positive\"}",
+      "pred": "{\"景色\": \"正面\", \"设施\": \"正面\"}",
+      "hit": 2,
+      "miss": 0,
+      "extra": 0
+    },
+    {
+      "id": "p127",
+      "type": "multi",
+      "text": "到得比较晚，床单很干净，浴室没有异味，不过空调热水都好用，网络也快。",
+      "expect": "{\"卫生\": \"positive\", \"设施\": \"positive\"}",
+      "pred": "{\"卫生\": \"正面\", \"设施\": \"正面\"}",
+      "hit": 2,
+      "miss": 0,
+      "extra": 0
+    },
+    {
+      "id": "p128",
+      "type": "multi",
+      "text": "住了两晚，窗外正对马路和工地，没什么可看的，不过隔壁说话听得一清二楚，整晚没睡好。",
+      "expect": "{\"景色\": \"negative\", \"环境\": \"negative\"}",
+      "pred": "{\"景色\": \"负面\", \"设施\": \"负面\"}",
+      "hit": 1,
+      "miss": 1,
+      "extra": 1
+    },
+    {
+      "id": "p129",
+      "type": "multi",
+      "text": "到得比较晚，淋浴头堵了，电梯还老坏，不过地毯上有头发，杯子有水垢。",
+      "expect": "{\"设施\": \"negative\", \"卫生\": \"negative\"}",
+      "pred": "{\"设施\": \"负面\", \"卫生\": \"负面\"}",
+      "hit": 2,
+      "miss": 0,
+      "extra": 0
+    },
+    {
+      "id": "p130",
+      "type": "multi",
+      "text": "住了两晚，地毯上有头发，杯子有水垢，不过两百出头住成这样，值。",
+      "expect": "{\"卫生\": \"negative\", \"价格\": \"positive\"}",
+      "pred": "{\"卫生\": \"负面\", \"价格\": \"正面\"}",
+      "hit": 2,
+      "miss": 0,
+      "extra": 0
+    },
+    {
+      "id": "p131",
+      "type": "multi",
+      "text": "这次出差，两百出头住成这样，值，不过位置太偏，打车半小时都打不到。",
+      "expect": "{\"价格\": \"positive\", \"交通\": \"negative\"}",
+      "pred": "{\"价格\": \"正面\", \"交通\": \"负面\"}",
+      "hit": 2,
+      "miss": 0,
+      "extra": 0
+    },
+    {
+      "id": "p132",
+      "type": "multi",
+      "text": "住了两晚，早餐种类多，米线很好吃，不过位置太偏，打车半小时都打不到。",
+      "expect": "{\"餐饮\": \"positive\", \"交通\": \"negative\"}",
+      "pred": "{\"餐饮\": \"正面\", \"交通\": \"负面\"}",
+      "hit": 2,
+      "miss": 0,
+      "extra": 0
+    },
+    {
+      "id": "p133",
+      "type": "multi",
+      "text": "房间很安静，隔音做得不错，不过床单很干净，浴室没有异味。",
+      "expect": "{\"环境\": \"positive\", \"卫生\": \"positive\"}",
+      "pred": "{\"设施\": \"正面\", \"卫生\": \"正面\"}",
+      "hit": 1,
+      "miss": 1,
+      "extra": 1
+    },
+    {
+      "id": "p134",
+      "type": "multi",
+      "text": "住了两晚，卫生间擦得发亮，毛巾是新的，不过离地铁站走路五分钟，很方便。",
+      "expect": "{\"卫生\": \"positive\", \"交通\": \"positive\"}",
+      "pred": "{\"卫生\": \"正面\", \"交通\": \"正面\"}",
+      "hit": 2,
+      "miss": 0,
+      "extra": 0
+    },
+    {
+      "id": "p135",
+      "type": "multi",
+      "text": "到得比较晚，空调不制冷，热水半天不来，不过窗外正对马路和工地，没什么可看的。",
+      "expect": "{\"设施\": \"negative\", \"景色\": \"negative\"}",
+      "pred": "{\"设施\": \"负面\", \"景色\": \"负面\"}",
+      "hit": 2,
+      "miss": 0,
+      "extra": 0
+    },
+    {
+      "id": "p136",
+      "type": "multi",
+      "text": "住了两晚，加床还要另收钱，感觉被宰，不过餐厅的汽锅鸡味道正。",
+      "expect": "{\"价格\": \"negative\", \"餐饮\": \"positive\"}",
+      "pred": "{\"价格\": \"负面\", \"餐饮\": \"正面\"}",
+      "hit": 2,
+      "miss": 0,
+      "extra": 0
+    },
+    {
+      "id": "p137",
+      "type": "multi",
+      "text": "卫生间擦得发亮，毛巾是新的，不过退房时多收了钱，解释也不给。",
+      "expect": "{\"卫生\": \"positive\", \"服务\": \"negative\"}",
+      "pred": "{\"卫生\": \"正面\", \"价格\": \"负面\"}",
+      "hit": 1,
+      "miss": 1,
+      "extra": 1
+    },
+    {
+      "id": "p138",
+      "type": "multi",
+      "text": "这次出差，办理入住几乎没排队，不过从阳台望出去就是山，视野开阔。",
+      "expect": "{\"排队\": \"positive\", \"景色\": \"positive\"}",
+      "pred": "{\"排队\": \"正面\", \"景色\": \"正面\"}",
+      "hit": 2,
+      "miss": 0,
+      "extra": 0
+    },
+    {
+      "id": "p139",
+      "type": "multi",
+      "text": "带家人来的，前台只有一个人，队伍排到门口，不过毛巾上有污渍，卫生间一股味道。",
+      "expect": "{\"排队\": \"negative\", \"卫生\": \"negative\"}",
+      "pred": "{\"服务\": \"负面\", \"卫生\": \"负面\"}",
+      "hit": 1,
+      "miss": 1,
+      "extra": 1
+    },
+    {
+      "id": "p140",
+      "type": "multi",
+      "text": "早餐种类多，米线很好吃，不过加床还要另收钱，感觉被宰。",
+      "expect": "{\"餐饮\": \"positive\", \"价格\": \"negative\"}",
+      "pred": "{\"餐饮\": \"正面\", \"价格\": \"负面\"}",
+      "hit": 2,
+      "miss": 0,
+      "extra": 0
+    },
+    {
+      "id": "p141",
+      "type": "multi",
+      "text": "住了两晚，退房时多收了钱，解释也不给，不过退房刷一下就走了，很快。",
+      "expect": "{\"服务\": \"negative\", \"排队\": \"positive\"}",
+      "pred": "{\"服务\": \"负面\", \"排队\": \"正面\"}",
+      "hit": 2,
+      "miss": 0,
+      "extra": 0
+    },
+    {
+      "id": "p142",
+      "type": "multi",
+      "text": "带家人来的，前台只有一个人，队伍排到门口，不过楼下就是酒吧，吵到凌晨。",
+      "expect": "{\"排队\": \"negative\", \"环境\": \"negative\"}",
+      "pred": "{\"服务\": \"负面\", \"环境\": \"负面\"}",
+      "hit": 1,
+      "miss": 1,
+      "extra": 1
+    },
+    {
+      "id": "p143",
+      "type": "multi",
+      "text": "退房时多收了钱，解释也不给，不过办理入住几乎没排队。",
+      "expect": "{\"服务\": \"negative\", \"排队\": \"positive\"}",
+      "pred": "{\"服务\": \"负面\", \"排队\": \"正面\"}",
+      "hit": 2,
+      "miss": 0,
+      "extra": 0
+    },
+    {
+      "id": "p144",
+      "type": "multi",
+      "text": "带家人来的，导航都找不到，绕了两圈，不过早餐很凑合，粥是凉的。",
+      "expect": "{\"交通\": \"negative\", \"餐饮\": \"negative\"}",
+      "pred": "{\"交通\": \"负面\", \"餐饮\": \"负面\"}",
+      "hit": 2,
+      "miss": 0,
+      "extra": 0
+    },
+    {
+      "id": "p145",
+      "type": "multi",
+      "text": "退房时多收了钱，解释也不给，不过办理入住几乎没排队。",
+      "expect": "{\"服务\": \"negative\", \"排队\": \"positive\"}",
+      "pred": "{\"服务\": \"负面\", \"排队\": \"正面\"}",
+      "hit": 2,
+      "miss": 0,
+      "extra": 0
+    },
+    {
+      "id": "p146",
+      "type": "multi",
+      "text": "这次出差，毛巾上有污渍，卫生间一股味道，不过两百出头住成这样，值。",
+      "expect": "{\"卫生\": \"negative\", \"价格\": \"positive\"}",
+      "pred": "{\"卫生\": \"负面\", \"价格\": \"正面\"}",
+      "hit": 2,
+      "miss": 0,
+      "extra": 0
+    },
+    {
+      "id": "p147",
+      "type": "multi",
+      "text": "隔壁说话听得一清二楚，整晚没睡好，不过淋浴头堵了，电梯还老坏。",
+      "expect": "{\"环境\": \"negative\", \"设施\": \"negative\"}",
+      "pred": "{\"设施\": \"负面\"}",
+      "hit": 1,
+      "miss": 1,
+      "extra": 0
+    },
+    {
+      "id": "p148",
+      "type": "multi",
+      "text": "住了两晚，出门就是公交站，去市区很顺，不过两百出头住成这样，值。",
+      "expect": "{\"交通\": \"positive\", \"价格\": \"positive\"}",
+      "pred": "{\"交通\": \"正面\", \"价格\": \"正面\"}",
+      "hit": 2,
+      "miss": 0,
+      "extra": 0
+    },
+    {
+      "id": "p149",
+      "type": "multi",
+      "text": "到得比较晚，房间设备很新，插座够用，不过前台只有一个人，队伍排到门口。",
+      "expect": "{\"设施\": \"positive\", \"排队\": \"negative\"}",
+      "pred": "{\"设施\": \"正面\", \"服务\": \"负面\", \"排队\": \"负面\"}",
+      "hit": 2,
+      "miss": 0,
+      "extra": 1
+    },
+    {
+      "id": "p150",
+      "type": "multi",
+      "text": "到得比较晚，从阳台望出去就是山，视野开阔，不过办入住排了四十分钟。",
+      "expect": "{\"景色\": \"positive\", \"排队\": \"negative\"}",
+      "pred": "{\"景色\": \"正面\", \"排队\": \"负面\"}",
+      "hit": 2,
+      "miss": 0,
+      "extra": 0
+    },
+    {
+      "id": "p151",
+      "type": "multi",
+      "text": "这次出差，空调热水都好用，网络也快，不过早餐很凑合，粥是凉的。",
+      "expect": "{\"设施\": \"positive\", \"餐饮\": \"negative\"}",
+      "pred": "{\"设施\": \"正面\", \"餐饮\": \"负面\"}",
+      "hit": 2,
+      "miss": 0,
+      "extra": 0
+    },
+    {
+      "id": "p152",
+      "type": "multi",
+      "text": "前台很热情，还帮我们提前办了入住，不过毛巾上有污渍，卫生间一股味道。",
+      "expect": "{\"服务\": \"positive\", \"卫生\": \"negative\"}",
+      "pred": "{\"服务\": \"正面\", \"卫生\": \"负面\"}",
+      "hit": 2,
+      "miss": 0,
+      "extra": 0
+    },
+    {
+      "id": "p153",
+      "type": "multi",
+      "text": "住了两晚，空调热水都好用，网络也快，不过出门就是公交站，去市区很顺。",
+      "expect": "{\"设施\": \"positive\", \"交通\": \"positive\"}",
+      "pred": "{\"设施\": \"正面\", \"交通\": \"正面\"}",
+      "hit": 2,
+      "miss": 0,
+      "extra": 0
+    },
+    {
+      "id": "p154",
+      "type": "multi",
+      "text": "到得比较晚，这个价位很划算，性价比高，不过地毯上有头发，杯子有水垢。",
+      "expect": "{\"价格\": \"positive\", \"卫生\": \"negative\"}",
+      "pred": "{\"价格\": \"正面\", \"卫生\": \"负面\"}",
+      "hit": 2,
+      "miss": 0,
+      "extra": 0
+    },
+    {
+      "id": "p155",
+      "type": "multi",
+      "text": "带家人来的，这个价位很划算，性价比高，不过办理入住几乎没排队。",
+      "expect": "{\"价格\": \"positive\", \"排队\": \"positive\"}",
+      "pred": "{\"价格\": \"正面\", \"排队\": \"正面\"}",
+      "hit": 2,
+      "miss": 0,
+      "extra": 0
+    },
+    {
+      "id": "p156",
+      "type": "multi",
+      "text": "带家人来的，楼道和院子都收拾得清爽，不过位置太偏，打车半小时都打不到。",
+      "expect": "{\"环境\": \"positive\", \"交通\": \"negative\"}",
+      "pred": "{\"环境\": \"正面\", \"交通\": \"负面\"}",
+      "hit": 2,
+      "miss": 0,
+      "extra": 0
+    },
+    {
+      "id": "p157",
+      "type": "multi",
+      "text": "前台很热情，还帮我们提前办了入住，不过导航都找不到，绕了两圈。",
+      "expect": "{\"服务\": \"positive\", \"交通\": \"negative\"}",
+      "pred": "{\"服务\": \"正面\", \"交通\": \"负面\"}",
+      "hit": 2,
+      "miss": 0,
+      "extra": 0
+    },
+    {
+      "id": "p158",
+      "type": "multi",
+      "text": "这次出差，加床还要另收钱，感觉被宰，不过淋浴头堵了，电梯还老坏。",
+      "expect": "{\"价格\": \"negative\", \"设施\": \"negative\"}",
+      "pred": "{\"价格\": \"负面\", \"设施\": \"负面\"}",
+      "hit": 2,
+      "miss": 0,
+      "extra": 0
+    },
+    {
+      "id": "p159",
+      "type": "multi",
+      "text": "这次出差，空调热水都好用，网络也快，不过从阳台望出去就是山，视野开阔。",
+      "expect": "{\"设施\": \"positive\", \"景色\": \"positive\"}",
+      "pred": "{\"设施\": \"正面\", \"景色\": \"正面\"}",
+      "hit": 2,
+      "miss": 0,
+      "extra": 0
+    },
+    {
+      "id": "p160",
+      "type": "multi",
+      "text": "到得比较晚，所谓湖景房其实是看停车场，不过一晚六百多，明显偏贵。",
+      "expect": "{\"景色\": \"negative\", \"价格\": \"negative\"}",
+      "pred": "{\"景色\": \"负面\", \"价格\": \"负面\"}",
+      "hit": 2,
+      "miss": 0,
+      "extra": 0
+    },
+    {
+      "id": "p161",
+      "type": "multi",
+      "text": "到得比较晚，楼道和院子都收拾得清爽，不过餐厅上菜慢，菜也偏咸。",
+      "expect": "{\"环境\": \"positive\", \"餐饮\": \"negative\"}",
+      "pred": "{\"环境\": \"正面\", \"餐饮\": \"负面\"}",
+      "hit": 2,
+      "miss": 0,
+      "extra": 0
+    },
+    {
+      "id": "p162",
+      "type": "multi",
+      "text": "带家人来的，窗外能看到滇池，日出很好看，不过床单很干净，浴室没有异味。",
+      "expect": "{\"景色\": \"positive\", \"卫生\": \"positive\"}",
+      "pred": "{\"景色\": \"正面\", \"卫生\": \"正面\"}",
+      "hit": 2,
+      "miss": 0,
+      "extra": 0
+    },
+    {
+      "id": "p163",
+      "type": "multi",
+      "text": "这次出差，位置太偏，打车半小时都打不到，不过加床还要另收钱，感觉被宰。",
+      "expect": "{\"交通\": \"negative\", \"价格\": \"negative\"}",
+      "pred": "{\"交通\": \"负面\", \"价格\": \"负面\"}",
+      "hit": 2,
+      "miss": 0,
+      "extra": 0
+    },
+    {
+      "id": "p164",
+      "type": "multi",
+      "text": "这次出差，床单很干净，浴室没有异味，不过早餐很凑合，粥是凉的。",
+      "expect": "{\"卫生\": \"positive\", \"餐饮\": \"negative\"}",
+      "pred": "{\"卫生\": \"正面\", \"餐饮\": \"负面\"}",
+      "hit": 2,
+      "miss": 0,
+      "extra": 0
+    },
+    {
+      "id": "p165",
+      "type": "multi",
+      "text": "空调不制冷，热水半天不来，不过隔壁说话听得一清二楚，整晚没睡好。",
+      "expect": "{\"设施\": \"negative\", \"环境\": \"negative\"}",
+      "pred": "{\"设施\": \"负面\"}",
+      "hit": 1,
+      "miss": 1,
+      "extra": 0
+    },
+    {
+      "id": "p166",
+      "type": "multi",
+      "text": "带家人来的，房间设备很新，插座够用，不过退房时多收了钱，解释也不给。",
+      "expect": "{\"设施\": \"positive\", \"服务\": \"negative\"}",
+      "pred": "{\"设施\": \"正面\", \"价格\": \"负面\"}",
+      "hit": 1,
+      "miss": 1,
+      "extra": 1
+    },
+    {
+      "id": "p167",
+      "type": "multi",
+      "text": "餐厅上菜慢，菜也偏咸，不过导航都找不到，绕了两圈。",
+      "expect": "{\"餐饮\": \"negative\", \"交通\": \"negative\"}",
+      "pred": "{\"餐饮\": \"负面\", \"交通\": \"负面\"}",
+      "hit": 2,
+      "miss": 0,
+      "extra": 0
+    },
+    {
+      "id": "p168",
+      "type": "multi",
+      "text": "空调不制冷，热水半天不来，不过所谓湖景房其实是看停车场。",
+      "expect": "{\"设施\": \"negative\", \"景色\": \"negative\"}",
+      "pred": "{\"设施\": \"负面\", \"景色\": \"负面\"}",
+      "hit": 2,
+      "miss": 0,
+      "extra": 0
+    },
+    {
+      "id": "p169",
+      "type": "multi",
+      "text": "到得比较晚，前台爱答不理，问三句答一句，不过餐厅上菜慢，菜也偏咸。",
+      "expect": "{\"服务\": \"negative\", \"餐饮\": \"negative\"}",
+      "pred": "{\"服务\": \"负面\", \"餐饮\": \"负面\"}",
+      "hit": 2,
+      "miss": 0,
+      "extra": 0
+    },
+    {
+      "id": "p170",
+      "type": "multi",
+      "text": "前台很热情，还帮我们提前办了入住，不过毛巾上有污渍，卫生间一股味道。",
+      "expect": "{\"服务\": \"positive\", \"卫生\": \"negative\"}",
+      "pred": "{\"服务\": \"正面\", \"卫生\": \"负面\"}",
+      "hit": 2,
+      "miss": 0,
+      "extra": 0
+    },
+    {
+      "id": "p171",
+      "type": "multi",
+      "text": "住了两晚，早餐种类多，米线很好吃，不过窗外正对马路和工地，没什么可看的。",
+      "expect": "{\"餐饮\": \"positive\", \"景色\": \"negative\"}",
+      "pred": "{\"餐饮\": \"正面\", \"景色\": \"负面\"}",
+      "hit": 2,
+      "miss": 0,
+      "extra": 0
+    },
+    {
+      "id": "p172",
+      "type": "multi",
+      "text": "这次出差，卫生间擦得发亮，毛巾是新的，不过前台爱答不理，问三句答一句。",
+      "expect": "{\"卫生\": \"positive\", \"服务\": \"negative\"}",
+      "pred": "{\"卫生\": \"正面\", \"服务\": \"负面\"}",
+      "hit": 2,
+      "miss": 0,
+      "extra": 0
+    },
+    {
+      "id": "p173",
+      "type": "multi",
+      "text": "住了两晚，地毯上有头发，杯子有水垢，不过位置太偏，打车半小时都打不到。",
+      "expect": "{\"卫生\": \"negative\", \"交通\": \"negative\"}",
+      "pred": "{\"卫生\": \"负面\", \"交通\": \"负面\"}",
+      "hit": 2,
+      "miss": 0,
+      "extra": 0
+    },
+    {
+      "id": "p174",
+      "type": "multi",
+      "text": "到得比较晚，行李员主动帮拿箱子，态度好，不过退房刷一下就走了，很快。",
+      "expect": "{\"服务\": \"positive\", \"排队\": \"positive\"}",
+      "pred": "{\"服务\": \"正面\"}",
+      "hit": 1,
+      "miss": 1,
+      "extra": 0
+    },
+    {
+      "id": "p175",
+      "type": "multi",
+      "text": "带家人来的，出门就是公交站，去市区很顺，不过早餐很凑合，粥是凉的。",
+      "expect": "{\"交通\": \"positive\", \"餐饮\": \"negative\"}",
+      "pred": "{\"交通\": \"正面\", \"餐饮\": \"负面\"}",
+      "hit": 2,
+      "miss": 0,
+      "extra": 0
+    },
+    {
+      "id": "p176",
+      "type": "multi",
+      "text": "带家人来的，前台爱答不理，问三句答一句，不过早餐种类多，米线很好吃。",
+      "expect": "{\"服务\": \"negative\", \"餐饮\": \"positive\"}",
+      "pred": "{\"服务\": \"负面\", \"餐饮\": \"正面\"}",
+      "hit": 2,
+      "miss": 0,
+      "extra": 0
+    },
+    {
+      "id": "p177",
+      "type": "multi",
+      "text": "住了两晚，两百出头住成这样，值，不过床单很干净，浴室没有异味。",
+      "expect": "{\"价格\": \"positive\", \"卫生\": \"positive\"}",
+      "pred": "{\"价格\": \"正面\", \"卫生\": \"正面\"}",
+      "hit": 2,
+      "miss": 0,
+      "extra": 0
+    },
+    {
+      "id": "p178",
+      "type": "multi",
+      "text": "毛巾上有污渍，卫生间一股味道，不过楼道和院子都收拾得清爽。",
+      "expect": "{\"卫生\": \"negative\", \"环境\": \"positive\"}",
+      "pred": "{\"卫生\": \"负面\", \"环境\": \"正面\"}",
+      "hit": 2,
+      "miss": 0,
+      "extra": 0
+    },
+    {
+      "id": "p179",
+      "type": "multi",
+      "text": "到得比较晚，位置太偏，打车半小时都打不到，不过退房时多收了钱，解释也不给。",
+      "expect": "{\"交通\": \"negative\", \"服务\": \"negative\"}",
+      "pred": "{\"交通\": \"负面\", \"价格\": \"负面\"}",
+      "hit": 1,
+      "miss": 1,
+      "extra": 1
+    },
+    {
+      "id": "p180",
+      "type": "multi",
+      "text": "住了两晚，早餐很凑合，粥是凉的，不过退房刷一下就走了，很快。",
+      "expect": "{\"餐饮\": \"negative\", \"排队\": \"positive\"}",
+      "pred": "{\"餐饮\": \"负面\", \"服务\": \"正面\"}",
+      "hit": 1,
+      "miss": 1,
+      "extra": 1
+    },
+    {
+      "id": "p181",
+      "type": "multi",
+      "text": "带家人来的，隔壁说话听得一清二楚，整晚没睡好，不过退房刷一下就走了，很快。",
+      "expect": "{\"环境\": \"negative\", \"排队\": \"positive\"}",
+      "pred": "{\"设施\": \"负面\", \"服务\": \"正面\"}",
+      "hit": 0,
+      "miss": 2,
+      "extra": 2
+    },
+    {
+      "id": "p182",
+      "type": "multi",
+      "text": "住了两晚，房间设备很新，插座够用，不过前台很热情，还帮我们提前办了入住。",
+      "expect": "{\"设施\": \"positive\", \"服务\": \"positive\"}",
+      "pred": "{\"设施\": \"正面\", \"服务\": \"正面\"}",
+      "hit": 2,
+      "miss": 0,
+      "extra": 0
+    },
+    {
+      "id": "p183",
+      "type": "multi",
+      "text": "这次出差，早餐很凑合，粥是凉的，不过离地铁站走路五分钟，很方便。",
+      "expect": "{\"餐饮\": \"negative\", \"交通\": \"positive\"}",
+      "pred": "{\"餐饮\": \"负面\", \"交通\": \"正面\"}",
+      "hit": 2,
+      "miss": 0,
+      "extra": 0
+    },
+    {
+      "id": "p184",
+      "type": "multi",
+      "text": "住了两晚，行李员主动帮拿箱子，态度好，不过卫生间擦得发亮，毛巾是新的。",
+      "expect": "{\"服务\": \"positive\", \"卫生\": \"positive\"}",
+      "pred": "{\"服务\": \"正面\", \"卫生\": \"正面\"}",
+      "hit": 2,
+      "miss": 0,
+      "extra": 0
+    },
+    {
+      "id": "p185",
+      "type": "multi",
+      "text": "位置太偏，打车半小时都打不到，不过淋浴头堵了，电梯还老坏。",
+      "expect": "{\"交通\": \"negative\", \"设施\": \"negative\"}",
+      "pred": "{\"交通\": \"负面\", \"设施\": \"负面\"}",
+      "hit": 2,
+      "miss": 0,
+      "extra": 0
+    },
+    {
+      "id": "p186",
+      "type": "multi",
+      "text": "这次出差，办入住排了四十分钟，不过床单很干净，浴室没有异味。",
+      "expect": "{\"排队\": \"negative\", \"卫生\": \"positive\"}",
+      "pred": "{\"排队\": \"负面\", \"卫生\": \"正面\"}",
+      "hit": 2,
+      "miss": 0,
+      "extra": 0
+    },
+    {
+      "id": "p187",
+      "type": "multi",
+      "text": "这次出差，办入住排了四十分钟，不过两百出头住成这样，值。",
+      "expect": "{\"排队\": \"negative\", \"价格\": \"positive\"}",
+      "pred": "{\"排队\": \"负面\", \"价格\": \"正面\"}",
+      "hit": 2,
+      "miss": 0,
+      "extra": 0
+    },
+    {
+      "id": "p188",
+      "type": "multi",
+      "text": "这次出差，前台很热情，还帮我们提前办了入住，不过卫生间擦得发亮，毛巾是新的。",
+      "expect": "{\"服务\": \"positive\", \"卫生\": \"positive\"}",
+      "pred": "{\"服务\": \"正面\", \"卫生\": \"正面\"}",
+      "hit": 2,
+      "miss": 0,
+      "extra": 0
+    },
+    {
+      "id": "p189",
+      "type": "multi",
+      "text": "房间设备很新，插座够用，不过这个价位很划算，性价比高。",
+      "expect": "{\"设施\": \"positive\", \"价格\": \"positive\"}",
+      "pred": "{\"设施\": \"正面\", \"价格\": \"正面\"}",
+      "hit": 2,
+      "miss": 0,
+      "extra": 0
+    },
+    {
+      "id": "p190",
+      "type": "multi",
+      "text": "这次出差，办入住排了四十分钟，不过这个价位很划算，性价比高。",
+      "expect": "{\"排队\": \"negative\", \"价格\": \"positive\"}",
+      "pred": "{\"排队\": \"负面\", \"价格\": \"正面\"}",
+      "hit": 2,
+      "miss": 0,
+      "extra": 0
+    },
+    {
+      "id": "p191",
+      "type": "multi",
+      "text": "这次出差，餐厅的汽锅鸡味道正，不过导航都找不到，绕了两圈。",
+      "expect": "{\"餐饮\": \"positive\", \"交通\": \"negative\"}",
+      "pred": "{\"餐饮\": \"正面\", \"交通\": \"负面\"}",
+      "hit": 2,
+      "miss": 0,
+      "extra": 0
+    },
+    {
+      "id": "p192",
+      "type": "multi",
+      "text": "住了两晚，两百出头住成这样，值，不过窗外正对马路和工地，没什么可看的。",
+      "expect": "{\"价格\": \"positive\", \"景色\": \"negative\"}",
+      "pred": "{\"价格\": \"正面\", \"景色\": \"负面\"}",
+      "hit": 2,
+      "miss": 0,
+      "extra": 0
+    },
+    {
+      "id": "p193",
+      "type": "none_strict",
+      "text": "下午三点到店，第二天一早就退房走了。",
+      "expect": "{}",
+      "pred": "{}",
+      "hit": 0,
+      "miss": 0,
+      "extra": 0
+    },
+    {
+      "id": "p194",
+      "type": "none_borderline",
+      "text": "我们一共三个人，订了两间房。",
+      "expect": "{}",
+      "pred": "{\"设施\": \"负面\"}",
+      "hit": 0,
+      "miss": 0,
+      "extra": 1
+    },
+    {
+      "id": "p195",
+      "type": "none_strict",
+      "text": "这次是出差路过，住了两晚。",
+      "expect": "{}",
+      "pred": "{}",
+      "hit": 0,
+      "miss": 0,
+      "extra": 0
+    },
+    {
+      "id": "p196",
+      "type": "none_strict",
+      "text": "朋友推荐的这家，说是在附近上班常来。",
+      "expect": "{}",
+      "pred": "{}",
+      "hit": 0,
+      "miss": 0,
+      "extra": 0
+    },
+    {
+      "id": "p197",
+      "type": "none_borderline",
+      "text": "入住的时候带了身份证登记。",
+      "expect": "{}",
+      "pred": "{\"服务\": \"中性\"}",
+      "hit": 0,
+      "miss": 0,
+      "extra": 1
+    },
+    {
+      "id": "p198",
+      "type": "none_borderline",
+      "text": "房间在六楼，电梯上去两分钟。",
+      "expect": "{}",
+      "pred": "{\"交通\": \"正面\"}",
+      "hit": 0,
+      "miss": 0,
+      "extra": 1
+    },
+    {
+      "id": "p199",
+      "type": "none_borderline",
+      "text": "提前一周在网上订的，到店直接办手续。",
+      "expect": "{}",
+      "pred": "{\"服务\": \"正面\"}",
+      "hit": 0,
+      "miss": 0,
+      "extra": 1
+    },
+    {
+      "id": "p200",
+      "type": "none_strict",
+      "text": "这次是第二次来昆明，顺路住一晚。",
+      "expect": "{}",
+      "pred": "{}",
+      "hit": 0,
+      "miss": 0,
+      "extra": 0
+    }
+  ],
+  "extra": {
+    "per_aspect": [
+      {
+        "aspect": "交通",
+        "tp": 37,
+        "fp": 1,
+        "fn": 0,
+        "P": 0.974,
+        "R": 1.0,
+        "F1": 0.987
+      },
+      {
+        "aspect": "价格",
+        "tp": 33,
+        "fp": 4,
+        "fn": 0,
+        "P": 0.892,
+        "R": 1.0,
+        "F1": 0.943
+      },
+      {
+        "aspect": "卫生",
+        "tp": 44,
+        "fp": 0,
+        "fn": 1,
+        "P": 1.0,
+        "R": 0.978,
+        "F1": 0.989
+      },
+      {
+        "aspect": "排队",
+        "tp": 18,
+        "fp": 0,
+        "fn": 14,
+        "P": 1.0,
+        "R": 0.562,
+        "F1": 0.72
+      },
+      {
+        "aspect": "景色",
+        "tp": 30,
+        "fp": 0,
+        "fn": 0,
+        "P": 1.0,
+        "R": 1.0,
+        "F1": 1.0
+      },
+      {
+        "aspect": "服务",
+        "tp": 33,
+        "fp": 18,
+        "fn": 4,
+        "P": 0.647,
+        "R": 0.892,
+        "F1": 0.75
+      },
+      {
+        "aspect": "环境",
+        "tp": 11,
+        "fp": 0,
+        "fn": 15,
+        "P": 1.0,
+        "R": 0.423,
+        "F1": 0.595
+      },
+      {
+        "aspect": "设施",
+        "tp": 34,
+        "fp": 14,
+        "fn": 0,
+        "P": 0.708,
+        "R": 1.0,
+        "F1": 0.829
+      },
+      {
+        "aspect": "餐饮",
+        "tp": 30,
+        "fp": 0,
+        "fn": 0,
+        "P": 1.0,
+        "R": 1.0,
+        "F1": 1.0
+      }
+    ]
+  }
+}

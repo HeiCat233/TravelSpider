@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{% block title %}AI 模型 · {{ project_name }}{% endblock %}
+{% block content %}
+<section id="ai-empty" class="empty-state" hidden>
+  <h2>尚未生成模型产物</h2>
+  <p>先在有 PyTorch 的环境里按顺序跑完三个脚本，产物落到 <code>data/processed/ml/</code>：</p>
+  <pre>python ml/export_dataset.py
+python ml/train_textcnn.py
+python ml/evaluate.py
+python ml/attack.py</pre>
+</section>
+
+<div id="ai-body" hidden>
+  <section class="cards kpi-8">
+    <div class="card"><span class="label">模型</span><b id="card-model">-</b></div>
+    <div class="card"><span class="label">参数量</span><b id="card-params">-</b></div>
+    <div class="card"><span class="label">字符词表</span><b id="card-vocab">-</b></div>
+    <div class="card"><span class="label">最大长度</span><b id="card-len">-</b></div>
+    <div class="card"><span class="label">训练耗时</span><b id="card-time">-</b></div>
+    <div class="card"><span class="label">设备</span><b id="card-device">-</b></div>
+    <div class="card"><span class="label">最佳轮次</span><b id="card-epoch">-</b></div>
+    <div class="card"><span class="label">测试样本</span><b id="card-test">-</b></div>
+  </section>
+
+  <section class="grid-2">
+    <div class="panel">
+      <h3>测试集指标</h3>
+      <div class="cards" style="grid-template-columns: repeat(3, minmax(0, 1fr));">
+        <div class="card"><span class="label">Accuracy</span><b id="m-acc">-</b></div>
+        <div class="card"><span class="label">Macro-F1</span><b id="m-f1">-</b></div>
+        <div class="card"><span class="label">Weighted-F1</span><b id="m-wf1">-</b></div>
+      </div>
+      <table class="data-table" style="margin-top: 14px;">
+        <thead>
+          <tr><th>类别</th><th>Precision</th><th>Recall</th><th>F1</th><th>样本数</th></tr>
+        </thead>
+        <tbody id="per-class"></tbody>
+      </table>
+    </div>
+    <div class="panel">
+      <h3>混淆矩阵（行 = 真实，列 = 预测）</h3>
+      <div id="chart-confusion" class="chart tall"></div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h3>训练曲线</h3>
+    <div id="chart-training" class="chart tall"></div>
+  </section>
+
+  <section class="grid-2">
+    <div class="panel">
+      <h3>对抗扰动 · 准确率</h3>
+      <div id="chart-robust" class="chart tall"></div>
+      <p id="negate-note" class="muted" style="margin: 6px 0 0;"></p>
+    </div>
+    <div class="panel">
+      <h3>低置信度兜底 · 阈值扫描</h3>
+      <div id="chart-fallback" class="chart tall"></div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h3>典型误判（置信度高但判错）</h3>
+    <div id="error-list" class="review-list"></div>
+  </section>
+
+  <section class="panel">
+    <h3>模型文件安全</h3>
+    <div id="model-safety"></div>
+  </section>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/ai.js') }}"></script>
+{% endblock %}
