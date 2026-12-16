@@ -131,6 +131,24 @@ def test_normalize_source_site_falls_back_to_domain():
     assert st["sources"][0]["site_name"] == "www.example.com"
 
 
+def test_normalize_strips_inline_citation_markers():
+    st = composer._normalize({
+        "title": "翠湖值得去[1]",
+        "summary": "免费开放[2]，适合亲子。",
+        "sections": [{
+            "title": "门票实况",
+            "content": "大门票免费[1]。",
+            "bullets": ["无需购票[1]", "观鸥季在冬季 [2]"],
+            "citations": [1, 2],
+        }],
+    }, ITEMS)
+    assert st["title"] == "翠湖值得去"
+    assert st["summary"] == "免费开放，适合亲子。"
+    sec = st["sections"][0]
+    assert sec["content"] == "大门票免费。"
+    assert sec["bullets"] == ["无需购票", "观鸥季在冬季"]
+
+
 def test_websearch_node_merges_queries(monkeypatch):
     def fake_search(q, limit=5):
         if q == "q1":

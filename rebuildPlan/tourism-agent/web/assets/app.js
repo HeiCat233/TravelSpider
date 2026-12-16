@@ -83,33 +83,11 @@ function renderStructured(bubble, st){
       inner += '<ul class="ans-bullets">' +
         s.bullets.map(b => `<li>${esc(b)}</li>`).join('') + '</ul>';
     }
-    if(s.citations && s.citations.length){
-      inner += '<div class="ans-cites">' + s.citations.map(n =>
-        `<button type="button" class="cite" data-cite="${n}">[${n}]</button>`).join('') + '</div>';
-    }
     parts.push(`<div class="ans-sec"><div class="ans-sec-head"><span class="ans-icon">${icon}</span><span>${esc(s.title)}</span></div>${inner}</div>`);
   }
   parts.push('</div>');
-  if(st.sources && st.sources.length){
-    parts.push('<div class="ans-sources"><div class="ans-src-title">参考来源</div>');
-    for(const src of st.sources){
-      const meta = [src.site_name, src.date, src.authority ? ('权威 ' + src.authority) : '']
-        .filter(Boolean).join(' · ');
-      parts.push(`<a class="ans-src" id="src-${src.index}" href="${esc(src.url)}" target="_blank" rel="noopener noreferrer"><span class="src-idx">${src.index}</span><span class="src-body"><span class="src-title">${esc(src.title || src.url)}</span>${meta ? `<span class="src-meta">${esc(meta)}</span>` : ''}${src.snippet ? `<span class="src-snip">${esc(src.snippet)}</span>` : ''}</span></a>`);
-    }
-    parts.push('</div>');
-  }
   parts.push('</div>');
   bubble.innerHTML = parts.join('');
-  bubble.querySelectorAll('.cite').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const el = bubble.querySelector('#src-' + btn.dataset.cite);
-      if(!el) return;
-      el.scrollIntoView({behavior:'smooth', block:'center'});
-      el.classList.add('flash');
-      setTimeout(() => el.classList.remove('flash'), 1500);
-    });
-  });
 }
 
 /* ---------- 发送 ---------- */
@@ -154,10 +132,9 @@ async function ask(question){
           answerText = ev.content || '';
           structured = ev.structured || null;
         }
+        // 联网检索在后台静默完成，不向用户暴露检索过程与证据文章
         else if(ev.type === 'search'){
-          const qs = (ev.queries || []).join(' / ');
-          const meta = botEl.querySelector('.meta');
-          if(meta && qs) meta.textContent = '正在联网检索：' + qs;
+          // 仅消费事件，不更新界面
         }
         else if(ev.type === 'error'){
           answerText = ev.message || '发生错误';

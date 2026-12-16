@@ -12,9 +12,17 @@
 
 from __future__ import annotations
 
+import re
 from urllib.parse import urlparse
 
 from core import llm
+
+_CITE_RE = re.compile(r"\s*\[\d+\]")
+
+
+def _clean_text(text: str) -> str:
+    """去掉正文里残留的 [数字] 引用标记（来源只在后台用于对账，不展示给用户）。"""
+    return _CITE_RE.sub("", text).strip()
 
 COMPOSER_SYSTEM = """你是云南文旅智能顾问，面向游客和文旅管理者回答问题。
 你会收到：用户问题、本地评论统计材料、联网检索结果（每条带 [编号]）。
@@ -63,18 +71,18 @@ def _normalize(raw: dict, items: list[dict]) -> dict | None:
     """校验并规范化模型输出；sources 用真实检索结果重建。"""
     if not isinstance(raw, dict):
         return None
-    title = str(raw.get("title") or "").strip()[:60]
-    summary = str(raw.get("summary") or "").strip()[:200]
+    title = _clean_text(str(raw.get("title") or ""))[:60]
+    summary = _clean_text(str(raw.get("summary") or ""))[:200]
     sections = []
     for s in (raw.get("sections") or []):
         if not isinstance(s, dict):
             continue
-        t = str(s.get("title") or "").strip()[:30]
+        t = _clean_text(str(s.get("title") or ""))[:30]
         if not t:
             continue
-        bullets = [str(b).strip()[:200] for b in (s.get("bullets") or [])
-                   if str(b).strip()][:6]
-        content = str(s.get("content") or "").strip()[:800]
+        bullets = [_clean_text(str(b))[:200] for b in (s.get("bullets") or [])
+                   if _clean_text(str(b))][:6]
+        content = _clean_text(str(s.get("content") or ""))[:800]
         cites = []
         for c in (s.get("citations") or []):
             try:
