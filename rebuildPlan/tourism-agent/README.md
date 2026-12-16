@@ -29,9 +29,9 @@
 
 前端采用顶栏双栏目切换：**问答链路** 与 **数据大屏**。
 
-- **问答链路**：左侧对话（示例问题芯片、流式打字输出），右侧数据总览（评论总量、负面评论数、各对象负面占比，点击对象可直接发起提问）。
+- **问答链路**：左侧对话（示例问题芯片、流式输出），右侧数据总览（评论总量、负面评论数、各对象负面占比，点击对象可直接发起提问）。回答由 Kimi 结合本地评论统计与联网检索结果生成，前端渲染为结构化卡片：结论标题 + 一句话摘要 + 4~6 个维度板块（本地口碑 / 避坑提醒 / 实时信息 / 为你推荐 / 行程建议等）+ 可点击跳转的引用角标与参考来源卡片；生成失败时自动回退规则模板兜底。
 - **数据大屏**（`web/assets/dash.js`，ECharts 本地离线渲染，数据来自 `web/assets/agg/*.json` 预聚合结果，页面零计算）：清洗漏斗、来源构成、品类构成、内容长度分布、月度发布量趋势、客源地 Top 12、情感三分类占比、景点提及 Top 12 情感构成、月度情感构成与负面率、TF-IDF 关键词 Top 30、关键词词云、K-Means 主题簇规模与代表词、TF-IDF 向量 PCA 降维散点、POI 共现网络，共 14 张图。
-- **数据分析能力**：方面级情感分析、问题挖掘（负面方面排行 + 原始评论例句）、趋势分析（近 3 月与前期对比、预警）、差评挖掘（按负面占比倒序）、个性化推荐（偏好词 × 方面加权 + 场景词加权）、行程规划（两日游 / 一日游路线串联）、联网检索（事实类问题，如门票、开放时间）。
+- **数据分析能力**：方面级情感分析、问题挖掘（负面方面排行 + 原始评论例句）、趋势分析（近 3 月与前期对比、预警）、差评挖掘（按负面占比倒序）、个性化推荐（偏好词 × 方面加权 + 场景词加权）、行程规划（两日游 / 一日游路线串联）、联网检索（Kimi 联网搜索 `/v1/tools/search_pro` 多查询并发，覆盖事实类与实时信息问题；带 24 小时内存缓存，失败时降级 Bing 摘要，不阻塞主回答）。
 
 ### 4. 防止数据泄露与安全防御措施
 
@@ -90,8 +90,8 @@ tourism-agent/
 │  ├─ routing.py              # 按 plan + trace 路由，防回跳死循环
 │  ├─ state.py / graph.py / entry.py
 │  ├─ tracing.py              # 每次运行落 cache/runs/{run_id}.json 可回放
-│  └─ nodes/                  # sentiment / issue / trend / websearch / decision / review / compose
-├─ services/                  # websearch.py：Bing 实时检索（联网搜索，失败降级不抛异常）
+│  └─ nodes/                  # sentiment / issue / trend / websearch / decision / composer / review / compose
+├─ services/                  # kimi_search.py：Kimi 联网搜索；websearch.py：Bing 摘要降级兜底
 ├─ serving/                   # FastAPI 服务
 │  ├─ app.py                  # 应用工厂 + 静态资源挂载
 │  ├─ routers/                # chat（POST /api/chat/stream，SSE）/ overview / health
@@ -110,7 +110,7 @@ tourism-agent/
 ├─ experiments/               # 实验二（单模型 vs 多智能体）、实验三（节点消融）、实验五（成本与延迟）
 ├─ results/                   # 实验 JSON 快照
 ├─ scripts/                   # 数据构建与页面拆分辅助脚本
-├─ tests/                     # 55 项 pytest（契约 / 规则 / 节点 / 路由 / 事件 / 指标 / 联网检索）
+├─ tests/                     # 67 项 pytest（契约 / 规则 / 节点 / 路由 / 事件 / 指标 / 联网检索 / 结构化生成）
 └─ docs/                      # 架构说明、数据字典、实验报告、评测体系、答辩脚本、接口交接
 ```
 
@@ -124,12 +124,13 @@ cd D:\develop\homework\spider\rebuildPlan\tourism-agent
 # 启动 Web 平台（8768 端口）
 .\.venv\Scripts\python.exe start_8768.py
 
-# 运行测试（55 项）
+# 运行测试（67 项）
 .\.venv\Scripts\python.exe -m pytest -q
 ```
 
 - 访问地址：`http://127.0.0.1:8768`
 - 模型配置（`.env`）：`LLM_MODEL=kimi-k2.7-code-highspeed`、`LLM_BASE_URL=https://api.moonshot.cn/v1`、`LLM_TEMPERATURE=1`
+- 联网搜索（复用 `LLM_API_KEY` 调 Moonshot `/v1/tools/search_pro`）：默认开启，`KIMI_SEARCH=0` 可关闭；`KIMI_SEARCH_CACHE_TTL` 控制缓存秒数（默认 86400）
 - 接口：`GET /api/health`（服务与模型状态）、`GET /api/overview`（数据总览）、`POST /api/chat/stream`（SSE 问答流）
 
 ---
@@ -156,4 +157,5 @@ cd D:\develop\homework\spider\rebuildPlan\tourism-agent
 1. 在线抽样只分析 8 条评论做 ABSA，全量分析需离线跑批。
 2. 探针集为构造句，指标偏乐观。
 3. 一轮一图，暂无多轮追问与并行扇出。
-4. 联网搜索依赖外部搜索页面结构，站点改版时需调整解析规则。
+4. 联网搜索优先走 Kimi `search_pro`（按查询词返回结构化结果）；降级链路的 Bing 摘要依赖外部搜索页面结构，站点改版时需调整解析规则。
+5. 回答质量依赖联网结果相关性，检索无命中时对应维度会缺少引用；所有统计数字仍只来自本地评论语料。

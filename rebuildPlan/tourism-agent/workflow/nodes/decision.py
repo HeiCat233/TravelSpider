@@ -1,30 +1,23 @@
 # -*- coding: utf-8 -*-
-"""
-决策节点：把 findings 拼成事实行 + 让模型写建议。
+"""决策节点：材料准备 + Kimi 多维度生成。
 
-关键设计：**数字全部由代码写进字符串，模型只负责把建议说人话**。
-这是"数字可溯源率 100%"的根本原因，也是答辩最该讲的一点——试过让模型自由总结，
-它把 374 条写成 370 条、百分比算错。
+在线路径（llm.is_live()）：
+  _build_material() 把本地评论统计整理成带数字的材料 →
+  composer.generate_structured() 调 Kimi 生成多维度 JSON（含联网引用）→
+  返回 structured（前端卡片渲染）与纯文本 answer（对账/回放兼容）。
 
-推荐类问题额外做个性化：从评论方面表里按用户偏好排序，并把真实评论片段
-（aspects_baseline.csv 的 evidence）作为推荐依据，避免所有问题都返回同一套 top3。
+离线/生成失败路径：
+  _fallback_decision() 保留原有的规则模板回答，保证无 Key 与单测环境可跑。
+  正常在线演示不会走模板。
 """
+
+import logging
 
 from core import llm
 from data_layer import get_repository
 from workflow.nodes.base import safe
 
-DECISION_SYSTEM = (
-    "你是文旅管理顾问。基于给定的统计数据写 2~3 条具体改进建议。"
-    "只使用材料里出现的数字和方面，不要补充材料之外的数据，不要下确定性结论。"
-    "每条建议一句话，格式：针对{方面}，建议{动作}。"
-)
-
-RECOMMEND_SYSTEM = (
-    "你是文旅推荐顾问。基于给定的统计数据写 2~3 条推荐理由。"
-    "只使用材料里出现的数字和方面，不要补充材料之外的数据，不要下确定性结论。"
-    "每条一句话，格式：因为{事实}，推荐{时间/人群/路线}。"
-)
+logger = logging.getLogger(__name__)
 
 ASPECT_ORDER = ("景色", "环境", "价格", "交通", "服务",
                 "卫生", "排队", "设施", "餐饮")
@@ -129,7 +122,6 @@ def _review_sample(obj_name: str, polarity: str, aspect: str) -> str:
     pool.sort(key=score, reverse=True)
     for r in pool:
         text = (r.get("text") or "").strip()
-        # 至少命中一个方面词，否则宁可不出例句，也不硬凑
         if text and any(k in text for k in kws):
             return text[:60]
     return ""
@@ -192,14 +184,105 @@ def _highlights(profiles, names):
     return out
 
 
-@safe("decision")
-def decision_node(state):
+def _build_material(state) -> str:
+    """把本地统计整理成给 Kimi 的文本材料（同时充当数字对账白名单）。"""
+    query = state.get("query") or ""
+    intent = state.get("intent") or ""
+    obj = (state.get("filters") or {}).get("object_name") or "整体"
+    senti, issue, trend, _ = _collect(state)
+    repo = get_repository()
+    profiles = repo.object_aspect_profile()
+    blocks = [f"用户问题：{query}", f"意图：{intent}；对象：{obj}"]
+
+    # 全量对象统计
+    rows = []
+    for name in repo.list_objects():
+        s = repo.count_negative_reviews(name)
+        if "error" in s or not s["total"]:
+            continue
+        rows.append(f"- {name}：负面 {s['negative']} 条 / 共 {s['total']} 条"
+                    f"（{s['negative_ratio']}%）")
+    if rows:
+        blocks.append("各对象评论统计：\n" + "\n".join(rows))
+
+    # 偏好 / 场景命中
+    pref_aspect, pref_word = _pref_hit(query)
+    if pref_word:
+        blocks.append(f"用户偏好：命中「{pref_word}」→ 关注方面「{pref_aspect}」")
+    _boost, scene_word = _scene_boost(query)
+    if scene_word:
+        blocks.append(f"出行场景：命中「{scene_word}」")
+
+    # 问题挖掘
+    if issue and issue.get("issues"):
+        lines = [f"问题挖掘（按{issue.get('group_by') or '方面'}）："]
+        for it in (issue.get("issues") or [])[:10]:
+            lines.append(f"- {it['aspect']}：{it['count']} 条")
+        blocks.append("\n".join(lines))
+
+    # 方面级抽样
+    if senti:
+        neg_aspects = senti.get("negative_aspects") or {}
+        if neg_aspects:
+            blocks.append(
+                f"方面级情感抽样（{senti.get('analyzed')} 条）：负面方面 " +
+                "、".join(f"{k} {v}" for k, v in list(neg_aspects.items())[:5]))
+
+    # 趋势
+    if trend and trend.get("points"):
+        blocks.append(
+            f"月度趋势：近 3 月负面月均 {trend.get('recent_3m_avg')} 条，"
+            f"此前均值 {trend.get('prior_avg')} 条，变化 {trend.get('change_pct')}%，"
+            f"预警={'是' if trend.get('alert') else '否'}")
+
+    # 候选对象与排序
+    names = []
+    if intent == "recommend":
+        if obj == "整体":
+            ranked, _p, _w = _rank_objects(pref_aspect, query)
+            names = [r["name"] for r in ranked[:3]]
+            lines = ["推荐候选排序（综合负面占比与偏好/场景加权）："]
+            for r in ranked[:5]:
+                seg = (f"- {r['name']}：负面 {r['neg']} 条 / 共 {r['total']} 条"
+                       f"（{r['ratio']}%）")
+                if r.get("pref_score") is not None:
+                    seg += f"，{pref_aspect}口碑分 {r['pref_score']:.2f}"
+                if r.get("boost"):
+                    seg += f"，场景加权 +{r['boost']}"
+                lines.append(seg)
+            blocks.append("\n".join(lines))
+        else:
+            names = [obj]
+    elif intent == "overview":
+        ranked, _p, _w = _rank_objects(None)
+        ranked.sort(key=lambda x: (-x["ratio"], -x["total"]))
+        names = [r["name"] for r in ranked[:3]]
+        blocks.append("差评排序（负面占比从高到低）：\n" + "\n".join(
+            f"- {r['name']}：负面 {r['neg']} 条 / 共 {r['total']} 条（{r['ratio']}%）"
+            for r in ranked[:5]))
+    elif obj != "整体":
+        names = [obj]
+
+    # 对象画像 + 评论原话
+    for h in _highlights(profiles, names):
+        blocks.append(
+            f"- {h['name']}：好评方面「{h['pos_aspect']}」（{h['pos_count']} 条），"
+            f"需留意「{h['neg_aspect']}」（{h['neg_count']} 条负面观点）")
+        if h.get("pos_sample"):
+            blocks.append(f"  - 正面原话：{h['pos_sample']}")
+        if h.get("neg_sample"):
+            blocks.append(f"  - 负面原话：{h['neg_sample']}")
+    return "\n".join(blocks)
+
+
+def _fallback_decision(state) -> dict:
+    """离线/生成失败时的规则模板兜底（在线演示不走这里）。"""
     obj = (state.get("filters") or {}).get("object_name") or "整体"
     query = state.get("query") or ""
+    intent = state.get("intent")
     senti, issue, trend, _ = _collect(state)
 
-    # 事实/时效型问题（门票、开放时间、交通、天气）：引用联网检索结果
-    if state.get("intent") == "fact":
+    if intent == "fact":
         web = _get(state, "websearch") or {}
         items = web.get("items") or []
         if not items:
@@ -220,15 +303,7 @@ def decision_node(state):
                 "findings": [{"node": "decision", "level": "web",
                               "items": items[:3]}]}
 
-    # 超出系统范围的问题直接说清楚，不要硬凑数据
-    if state.get("intent") == "direct":
-        return {"answer": "这个问题不在本系统的分析范围内。我目前只做昆明文旅评论的方面级情感分析，"
-                          "可以问我：某个片区的游客主要抱怨什么、某个对象的负面评论是否在变多、"
-                          "哪个片区的问题最集中；门票/开放时间这类事实问题我会联网检索。",
-                "findings": [{"node": "decision", "level": "out_of_scope"}]}
-
-    # 差评挖掘：按负面占比从高到低，并给出每个片区最被讨厌的方面 + 评论原话
-    if state.get("intent") == "overview":
+    if intent == "overview":
         rows, profiles, _scene = _rank_objects(None)
         if not rows:
             return {"answer": "当前数据里没有可用的片区统计。",
@@ -259,8 +334,7 @@ def decision_node(state):
                 "findings": [{"node": "decision", "level": "overview",
                               "facts": facts}]}
 
-    # 推荐类问题：负面越少越值得去；带偏好时按评论方面口碑排序
-    if state.get("intent") == "recommend":
+    if intent == "recommend":
         pref_aspect, pref_word = _pref_hit(query)
 
         if obj == "整体":
@@ -308,25 +382,13 @@ def decision_node(state):
                 seq = "、".join(f"「{r['name']}」" for r in top3)
                 lines.append(f"可以这样串出路线：第一天先去 {seq} 所在的片区，"
                              f"第二天再根据实际体验灵活调整。")
-            hl_map = {h["name"]: h for h in hl}
-            facts = []
-            for r in top3:
-                h = hl_map.get(r["name"]) or {}
-                facts.append({"name": r["name"], "negative": r["neg"],
-                              "total": r["total"], "negative_pct": r["ratio"],
-                              **{k: h.get(k) for k in
-                                 ("pos_aspect", "pos_count", "neg_aspect",
-                                  "neg_count", "pos_sample", "neg_sample")}})
             return {"answer": "\n".join(lines),
                     "findings": [{"node": "decision", "level": "recommend",
                                   "preference": pref_aspect,
-                                  "facts": facts,
-                                  "review_stats": {
-                                      "negative_pcts": [r["ratio"] for r in top3],
-                                      "totals": [r["total"] for r in top3],
-                                      "trend_avg": (trend or {}).get("recent_3m_avg"),
-                                      "trend_chg": (trend or {}).get("change_pct"),
-                                  }}]}
+                                  "facts": [
+                                      {"name": r["name"], "negative": r["neg"],
+                                       "total": r["total"], "negative_pct": r["ratio"]}
+                                      for r in top3]}]}
 
         issues = list((issue or {}).get("issues") or [])
         trend_points = list((trend or {}).get("points") or [])
@@ -339,7 +401,6 @@ def decision_node(state):
                     "findings": [{"node": "decision", "level": "empty"}]}
 
         parts = []
-        facts = []
         if issues:
             total = sum(i["count"] for i in issues)
             if total:
@@ -348,9 +409,6 @@ def decision_node(state):
                 parts.append(f"根据本地数据统计，「{obj}」值得去的依据："
                              f"负面高频问题最集中在「{top['aspect']}」"
                              f"（{top['count']} 条，占已归类负面观点的 {neg_pct}%）。")
-                facts.append({"aspect": top["aspect"], "count": top["count"],
-                              "pct": neg_pct})
-        # 评论依据：该对象口碑最好的方面 + 评论原文
         if hl:
             h = hl[0]
             if h["pos_sample"]:
@@ -360,11 +418,6 @@ def decision_node(state):
             if h["neg_count"]:
                 parts.append(f"需要留意的是「{h['neg_aspect']}」"
                              f"（{h['neg_count']} 条负面观点）。")
-            facts.append({"pos_aspect": h["pos_aspect"],
-                          "pos_sample": h["pos_sample"],
-                          "neg_aspect": h["neg_aspect"],
-                          "neg_count": h["neg_count"],
-                          "neg_sample": h["neg_sample"]})
         if trend_points:
             chg = (trend or {}).get("change_pct")
             avg = (trend or {}).get("recent_3m_avg")
@@ -373,34 +426,23 @@ def decision_node(state):
                         if chg < 0 else
                         "近期负面在增加，建议错峰或提前做功课。")
                 parts.append(f"近三个月负面评论月均 {avg} 条，较此前变化 {chg}%，{tail}")
-
         adv = []
-        if llm.is_live():
-            try:
-                text = llm.chat_text(RECOMMEND_SYSTEM, "\n".join(parts) + f"\n对象：{obj}")
-                if text:
-                    adv = [x.strip() for x in text.split("\n") if x.strip()][:3]
-            except Exception:
-                adv = []
-        if not adv:
-            if issues and total:
-                top = issues[0]
-                adv = [
-                    f"因为「{top['aspect']}」的负面占比相对可控（{top['count']} 条），"
-                    f"推荐作为备选目的地纳入行程。",
-                    "建议关注差评中提到的具体问题，出行前与店家确认相关情况。",
-                ]
-
+        if issues:
+            top = issues[0]
+            adv = [
+                f"因为「{top['aspect']}」的负面占比相对可控（{top['count']} 条），"
+                f"推荐作为备选目的地纳入行程。",
+                "建议关注差评中提到的具体问题，出行前与店家确认相关情况。",
+            ]
         answer = "".join(p if p.endswith(("。", "！", "？")) else p + "。"
                          for p in parts)
         if adv:
             answer += "\n\n推荐理由：\n" + "\n".join(f"{i + 1}. {a}"
                                                      for i, a in enumerate(adv))
         return {"answer": answer,
-                "findings": [{"node": "decision", "level": "recommend",
-                              **({"facts": facts} if facts else {})}]}
+                "findings": [{"node": "decision", "level": "recommend"}]}
 
-    # 用户点名某个方面（如"有卫生问题吗"），就让该方面排在最前面
+    # 单对象诊断 / 趋势
     focus = next((a for a in ASPECT_ORDER if a in query), None)
     issues = list((issue or {}).get("issues") or [])
     if focus:
@@ -446,22 +488,13 @@ def decision_node(state):
                 "findings": [{"node": "decision", "level": "empty"}]}
 
     advisories = []
-    if llm.is_live() and facts:
-        try:
-            material = "\n".join(lines) + f"\n对象：{obj}"
-            text = llm.chat_text(DECISION_SYSTEM, material)
-            advisories = [x.strip() for x in text.split("\n") if x.strip()][:3]
-        except Exception:
-            advisories = []
-
-    if not advisories and issues:
+    if issues:
         top = issues[0]
         advisories = [
             f"针对{top['aspect']}问题，建议优先排查高频投诉点并限期整改。",
             "对已识别的高频问题，建议在页面公示整改进度以便游客预期管理。",
         ]
 
-    # 答案第一句必须点明对象，否则用户看不出这段话在说谁
     if obj != "整体" and lines:
         lines[0] = f"在{obj}，" + lines[0]
 
@@ -472,3 +505,38 @@ def decision_node(state):
     return {"answer": answer,
             "findings": [{"node": "decision", "advisories": advisories,
                           "top_share_pct": pct}]}
+
+
+@safe("decision")
+def decision_node(state):
+    intent = state.get("intent")
+    query = state.get("query") or ""
+    obj = (state.get("filters") or {}).get("object_name") or "整体"
+
+    if intent == "direct":
+        return {"answer": "这个问题不在本系统的分析范围内。我目前只做昆明文旅评论的方面级情感分析，"
+                          "可以问我：某个片区的游客主要抱怨什么、某个对象的负面评论是否在变多、"
+                          "哪个片区的问题最集中；门票/开放时间这类事实问题我会联网检索。",
+                "findings": [{"node": "decision", "level": "out_of_scope"}]}
+
+    material = _build_material(state)
+    web = _get(state, "websearch") or {}
+    items = web.get("items") or []
+
+    if llm.is_live():
+        try:
+            from workflow.nodes.composer import (generate_structured,
+                                                  structured_to_text)
+            st = generate_structured(query, intent, obj, material, items)
+            if st:
+                return {
+                    "answer": structured_to_text(st),
+                    "structured": st,
+                    "findings": [{"node": "decision", "level": intent,
+                                  "material": material,
+                                  "source_count": len(st.get("sources") or [])}],
+                }
+        except Exception as exc:  # 生成失败退回规则兜底，不让整条链路挂掉
+            logger.warning("composer 生成失败，回退规则模板：%s", exc)
+
+    return _fallback_decision(state)

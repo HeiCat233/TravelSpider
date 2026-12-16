@@ -33,7 +33,7 @@ NODE_LABEL = {
     "sentiment": "情感分析 Agent：方面级抽取",
     "issue": "问题挖掘 Agent：负面方面排行",
     "trend": "趋势分析 Agent：月度变化与预警",
-    "websearch": "联网检索 Agent：Bing 实时搜索",
+    "websearch": "联网检索 Agent：Kimi 联网搜索",
     "decision": "决策建议 Agent：生成结论",
     "review": "审核节点：数字对账与措辞校验",
     "compose": "组装输出",
@@ -67,7 +67,8 @@ def _summarize(node: str, update: dict) -> dict:
     if node == "websearch":
         f = finding()
         items = f.get("items") or []
-        return {"query": f.get("query"), "hits": len(items),
+        return {"query": f.get("query"), "queries": f.get("queries") or [],
+                "engine": f.get("engine"), "hits": len(items),
                 "elapsed": f.get("elapsed"),
                 "titles": [i.get("title", "")[:40] for i in items[:3]]}
     if node == "decision":
@@ -114,6 +115,16 @@ def stream_agent(question: str):
                                   "args": {"节点": label, "耗时ms": entry.get("ms")}})
             yield validate_event({"type": "tool_result", "round": rnd, "tool": node,
                                   "result": _summarize(node, snapshot)})
+            if node == "websearch":
+                wf = next((x for x in (snapshot.get("findings") or [])
+                           if x.get("node") == "websearch"), {})
+                yield validate_event({
+                    "type": "search", "round": rnd,
+                    "queries": wf.get("queries") or [],
+                    "hits": len(wf.get("items") or []),
+                    "elapsed": float(wf.get("elapsed") or 0),
+                    "error": wf.get("error") or "",
+                })
 
     except Exception as exc:
         yield validate_event({"type": "error", "message": f"工作流执行失败：{str(exc)[:200]}"})
@@ -124,7 +135,8 @@ def stream_agent(question: str):
         return
 
     yield validate_event({"type": "answer", "round": max(rnd, 1),
-                          "content": final.get("answer", "")})
+                          "content": final.get("answer", ""),
+                          "structured": final.get("structured") or None})
 
     if final.get("warnings"):
         yield validate_event({"type": "tool_result", "round": max(rnd, 1), "tool": "审核提示",

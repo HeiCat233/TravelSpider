@@ -61,6 +61,16 @@ class AnswerEvent(_Base):
     type: Literal["answer"] = "answer"
     round: int = Field(ge=1)
     content: str = ""
+    structured: Optional[dict] = None
+
+
+class SearchEvent(_Base):
+    type: Literal["search"] = "search"
+    round: int = Field(ge=1)
+    queries: list[str] = Field(default_factory=list)
+    hits: int = 0
+    elapsed: float = 0.0
+    error: str = ""
 
 
 class DoneStats(BaseModel):
@@ -84,11 +94,11 @@ class ErrorEvent(_Base):
 
 
 Event = Union[StartEvent, PlanEvent, ThinkingEvent, ToolCallEvent,
-              ToolResultEvent, AnswerEvent, DoneEvent, ErrorEvent]
+              ToolResultEvent, SearchEvent, AnswerEvent, DoneEvent, ErrorEvent]
 
 _MODELS = {m.model_fields["type"].default: m for m in
            (StartEvent, PlanEvent, ThinkingEvent, ToolCallEvent,
-            ToolResultEvent, AnswerEvent, DoneEvent, ErrorEvent)}
+            ToolResultEvent, SearchEvent, AnswerEvent, DoneEvent, ErrorEvent)}
 
 
 def validate_event(ev: dict) -> dict:

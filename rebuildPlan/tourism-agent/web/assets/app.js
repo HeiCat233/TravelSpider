@@ -67,6 +67,51 @@ function typewrite(el, text){
   });
 }
 
+/* ---------- 结构化回答卡片 ---------- */
+function renderStructured(bubble, st){
+  const icons = {local:'◈', risk:'⚠', realtime:'⏱', personal:'★',
+                 route:'➤', fact:'✓', trend:'↗', overview:'▤'};
+  const parts = ['<div class="ans-card">'];
+  if(st.title) parts.push(`<div class="ans-title">${esc(st.title)}</div>`);
+  if(st.summary) parts.push(`<div class="ans-summary">${esc(st.summary)}</div>`);
+  parts.push('<div class="ans-sections">');
+  for(const s of st.sections){
+    const icon = icons[s.icon] || '•';
+    let inner = '';
+    if(s.content) inner += `<div class="ans-content">${esc(s.content)}</div>`;
+    if(s.bullets && s.bullets.length){
+      inner += '<ul class="ans-bullets">' +
+        s.bullets.map(b => `<li>${esc(b)}</li>`).join('') + '</ul>';
+    }
+    if(s.citations && s.citations.length){
+      inner += '<div class="ans-cites">' + s.citations.map(n =>
+        `<button type="button" class="cite" data-cite="${n}">[${n}]</button>`).join('') + '</div>';
+    }
+    parts.push(`<div class="ans-sec"><div class="ans-sec-head"><span class="ans-icon">${icon}</span><span>${esc(s.title)}</span></div>${inner}</div>`);
+  }
+  parts.push('</div>');
+  if(st.sources && st.sources.length){
+    parts.push('<div class="ans-sources"><div class="ans-src-title">参考来源</div>');
+    for(const src of st.sources){
+      const meta = [src.site_name, src.date, src.authority ? ('权威 ' + src.authority) : '']
+        .filter(Boolean).join(' · ');
+      parts.push(`<a class="ans-src" id="src-${src.index}" href="${esc(src.url)}" target="_blank" rel="noopener noreferrer"><span class="src-idx">${src.index}</span><span class="src-body"><span class="src-title">${esc(src.title || src.url)}</span>${meta ? `<span class="src-meta">${esc(meta)}</span>` : ''}${src.snippet ? `<span class="src-snip">${esc(src.snippet)}</span>` : ''}</span></a>`);
+    }
+    parts.push('</div>');
+  }
+  parts.push('</div>');
+  bubble.innerHTML = parts.join('');
+  bubble.querySelectorAll('.cite').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const el = bubble.querySelector('#src-' + btn.dataset.cite);
+      if(!el) return;
+      el.scrollIntoView({behavior:'smooth', block:'center'});
+      el.classList.add('flash');
+      setTimeout(() => el.classList.remove('flash'), 1500);
+    });
+  });
+}
+
 /* ---------- 发送 ---------- */
 async function ask(question){
   const at = new Date().toLocaleTimeString('zh-CN', {hour:'2-digit', minute:'2-digit'});
@@ -74,7 +119,7 @@ async function ask(question){
   const botEl = addBot();
   setBusy(true);
 
-  let answerText = '', stats = null;
+  let answerText = '', stats = null, structured = null;
 
   try{
     const res = await fetch('/api/chat/stream', {
@@ -107,6 +152,12 @@ async function ask(question){
         // 事件仍按契约全部消费，未展示的只取值不入 DOM
         if(ev.type === 'answer'){
           answerText = ev.content || '';
+          structured = ev.structured || null;
+        }
+        else if(ev.type === 'search'){
+          const qs = (ev.queries || []).join(' / ');
+          const meta = botEl.querySelector('.meta');
+          if(meta && qs) meta.textContent = '正在联网检索：' + qs;
         }
         else if(ev.type === 'error'){
           answerText = ev.message || '发生错误';
@@ -123,14 +174,19 @@ async function ask(question){
   const bubble = botEl.querySelector('.bubble');
   const failed = answerText.startsWith('请求失败');
   bubble.className = 'bubble' + (failed ? ' err' : '');
-  const holder = document.createElement('span');
-  bubble.innerHTML = '';
-  bubble.appendChild(holder);
-
-  if(failed){
-    holder.textContent = answerText;
+  if(!failed && structured && structured.sections && structured.sections.length){
+    bubble.classList.add('structured');
+    if(bubble.parentElement) bubble.parentElement.style.maxWidth = '100%';
+    renderStructured(bubble, structured);
   }else{
-    await typewrite(holder, answerText);
+    const holder = document.createElement('span');
+    bubble.innerHTML = '';
+    bubble.appendChild(holder);
+    if(failed){
+      holder.textContent = answerText;
+    }else{
+      await typewrite(holder, answerText);
+    }
   }
 
   // 时间戳行：原执行轨迹底部的耗时/令牌数并入此处，不再单独占一栏

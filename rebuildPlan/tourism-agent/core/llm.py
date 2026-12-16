@@ -91,13 +91,18 @@ def extract_json(text: str) -> dict:
 
 
 def chat_json(system: str, user: str, *, retries: int = 2,
-              temperature: float = 0.0) -> dict:
+              temperature: float = 0.0,
+              force_temperature: float | None = None) -> dict:
     """
     要求模型返回 JSON 对象并解析。
     失败重试 retries 次，仍失败抛异常 —— 由调用方决定是记 error 还是中止。
+    force_temperature 显式指定时优先于环境变量 LLM_TEMPERATURE。
     """
     last = None
-    temperature = float(os.getenv("LLM_TEMPERATURE", temperature))
+    if force_temperature is None:
+        temperature = float(os.getenv("LLM_TEMPERATURE", temperature))
+    else:
+        temperature = float(force_temperature)
     for attempt in range(retries + 1):
         try:
             resp = client().chat.completions.create(

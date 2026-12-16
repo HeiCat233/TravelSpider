@@ -129,6 +129,50 @@ def _plan_by_llm(query: str, objects: list[str]):
 
 ORDER = {"sentiment": 0, "issue": 1, "trend": 2, "websearch": 3}
 
+_OBJ_SUFFIX = ("片区酒店", "景区周边民宿", "脚下民宿", "大学城酒店")
+_PREF_WORDS = ("亲子", "带娃", "孩子", "美食", "小吃", "米线", "性价比",
+               "便宜", "实惠", "地铁", "交通", "安静", "夜景", "拍照",
+               "住宿", "温泉", "徒步")
+
+
+def _short_obj(obj) -> str:
+    """把数据层对象名（如「翠湖片区酒店」）压成检索用的地名。"""
+    if not obj:
+        return "昆明"
+    name = str(obj)
+    for suf in _OBJ_SUFFIX:
+        if name.endswith(suf):
+            name = name[:-len(suf)]
+            break
+    return name or "昆明"
+
+
+def _build_search_queries(query: str, obj, intent: str) -> list[str]:
+    """按意图生成 1~3 条联网检索词；事实型直接用用户原问题。"""
+    if intent == "direct":
+        return []
+    if intent == "fact":
+        return [query]
+    name = _short_obj(obj)
+    if intent == "recommend":
+        qs = [f"{name} 景点 门票 开放时间 交通 攻略",
+              f"{name} 周边 美食 游玩 推荐"]
+    elif intent == "overview":
+        qs = [f"{name} 景区 差评 吐槽 避坑", f"{name} 旅游 投诉 踩雷 最新"]
+    elif intent == "trend_alert":
+        qs = [f"{name} 旅游 最新 动态", f"{name} 评价 近期 变化"]
+    else:
+        qs = [f"{name} 值得去吗 最新评价", f"{name} 门票 开放时间 交通"]
+    pref = next((w for w in _PREF_WORDS if w in query), None)
+    if pref:
+        qs.append(f"{name} {pref} 推荐" if name == "昆明"
+                  else f"昆明 {name} {pref} 推荐")
+    out = []
+    for q in qs:
+        if q not in out:
+            out.append(q)
+    return out[:3]
+
 
 def _order(steps: list[str]) -> list[str]:
     """步骤顺序必须和图里的边一致：sentiment → issue → trend，否则条件边会跳步。"""
@@ -176,6 +220,8 @@ def supervisor(state) -> dict:
             steps.append("issue")
         if any(k in query for k in TREND_KW):
             steps.append("trend")
+        # 所有非 direct 意图都补一轮联网检索，给多维度回答提供实时材料
+        steps.append("websearch")
         plan = _order(steps) + ["decision"]
         # 推荐类问题补 trend：负面变化是"值不值得去"的重要参考
         if intent == "recommend" and "trend" not in plan:
@@ -189,6 +235,7 @@ def supervisor(state) -> dict:
         "intent": intent,
         "plan": plan,
         "filters": {"object_name": obj},
+        "search_queries": _build_search_queries(query, obj, intent),
         "trace": [{"node": "supervisor", "ok": True, "engine": engine,
                    "intent": intent, "object": obj, "plan": plan,
                    "ms": int((time.time() - t0) * 1000)}],
