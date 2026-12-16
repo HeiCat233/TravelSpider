@@ -2,8 +2,8 @@
   "rows": [
     {
       "district": "未知",
-      "count": 622,
-      "avg_rating": null
+      "count": 8454,
+      "avg_rating": 3.99
     },
     {
       "district": "广东",
@@ -12,7 +12,7 @@
     },
     {
       "district": "浙江",
-      "count": 229,
+      "count": 230,
       "avg_rating": null
     },
     {
@@ -27,7 +27,7 @@
     },
     {
       "district": "四川",
-      "count": 148,
+      "count": 149,
       "avg_rating": null
     },
     {
@@ -96,17 +96,17 @@
       "avg_rating": null
     },
     {
+      "district": "云南",
+      "count": 38,
+      "avg_rating": null
+    },
+    {
       "district": "江西",
       "count": 37,
       "avg_rating": null
     },
     {
       "district": "河北",
-      "count": 36,
-      "avg_rating": null
-    },
-    {
-      "district": "云南",
       "count": 36,
       "avg_rating": null
     },
@@ -171,7 +171,17 @@
       "avg_rating": null
     },
     {
+      "district": "Zhejiang",
+      "count": 14,
+      "avg_rating": null
+    },
+    {
       "district": "新加坡",
+      "count": 12,
+      "avg_rating": null
+    },
+    {
+      "district": "Yunnan",
       "count": 12,
       "avg_rating": null
     },
@@ -183,6 +193,26 @@
     {
       "district": "甘肃",
       "count": 11,
+      "avg_rating": null
+    },
+    {
+      "district": "Sichuan",
+      "count": 11,
+      "avg_rating": null
+    },
+    {
+      "district": "Hunan",
+      "count": 9,
+      "avg_rating": null
+    },
+    {
+      "district": "Jiangsu",
+      "count": 8,
+      "avg_rating": null
+    },
+    {
+      "district": "Guangdong",
+      "count": 8,
       "avg_rating": null
     },
     {
@@ -201,12 +231,27 @@
       "avg_rating": null
     },
     {
+      "district": "Henan",
+      "count": 5,
+      "avg_rating": null
+    },
+    {
+      "district": "Beijing",
+      "count": 5,
+      "avg_rating": null
+    },
+    {
       "district": "西班牙",
       "count": 4,
       "avg_rating": null
     },
     {
       "district": "新西兰",
+      "count": 3,
+      "avg_rating": null
+    },
+    {
+      "district": "Chongqing",
       "count": 3,
       "avg_rating": null
     },
@@ -222,6 +267,36 @@
     },
     {
       "district": "俄罗斯",
+      "count": 2,
+      "avg_rating": null
+    },
+    {
+      "district": "Hubei",
+      "count": 2,
+      "avg_rating": null
+    },
+    {
+      "district": "Liaoning",
+      "count": 2,
+      "avg_rating": null
+    },
+    {
+      "district": "Jiangxi",
+      "count": 2,
+      "avg_rating": null
+    },
+    {
+      "district": "Guangxi",
+      "count": 2,
+      "avg_rating": null
+    },
+    {
+      "district": "Shanghai",
+      "count": 2,
+      "avg_rating": null
+    },
+    {
+      "district": "Shandong",
       "count": 2,
       "avg_rating": null
     },
@@ -242,6 +317,51 @@
     },
     {
       "district": "瑞士",
+      "count": 1,
+      "avg_rating": null
+    },
+    {
+      "district": "Malaysia",
+      "count": 1,
+      "avg_rating": null
+    },
+    {
+      "district": "Hong Kong, China",
+      "count": 1,
+      "avg_rating": null
+    },
+    {
+      "district": "Shaanxi",
+      "count": 1,
+      "avg_rating": null
+    },
+    {
+      "district": "Shanxi",
+      "count": 1,
+      "avg_rating": null
+    },
+    {
+      "district": "Brunei",
+      "count": 1,
+      "avg_rating": null
+    },
+    {
+      "district": "Qinghai",
+      "count": 1,
+      "avg_rating": null
+    },
+    {
+      "district": "Gansu",
+      "count": 1,
+      "avg_rating": null
+    },
+    {
+      "district": "Fujian",
+      "count": 1,
+      "avg_rating": null
+    },
+    {
+      "district": "United Kingdom",
       "count": 1,
       "avg_rating": null
     }

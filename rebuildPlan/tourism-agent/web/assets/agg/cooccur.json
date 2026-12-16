@@ -2,287 +2,473 @@
   "nodes": [
     {
       "name": "大理",
-      "value": 32
-    },
-    {
-      "name": "丽江",
-      "value": 21
+      "value": 77
     },
     {
       "name": "香格里拉",
-      "value": 16
+      "value": 71
+    },
+    {
+      "name": "丽江",
+      "value": 58
     },
     {
       "name": "洱海",
-      "value": 11
+      "value": 24
     },
     {
       "name": "翠湖",
-      "value": 11
+      "value": 23
     },
     {
       "name": "石林",
-      "value": 9
+      "value": 18
     },
     {
       "name": "腾冲",
-      "value": 8
-    },
-    {
-      "name": "玉龙雪山",
-      "value": 6
+      "value": 16
     },
     {
       "name": "西双版纳",
-      "value": 5
-    },
-    {
-      "name": "苍山",
-      "value": 5
+      "value": 13
     },
     {
       "name": "西山",
-      "value": 5
+      "value": 12
     },
     {
-      "name": "泸沽湖",
-      "value": 4
+      "name": "苍山",
+      "value": 12
+    },
+    {
+      "name": "玉龙雪山",
+      "value": 12
     },
     {
       "name": "束河",
-      "value": 3
+      "value": 8
+    },
+    {
+      "name": "泸沽湖",
+      "value": 8
     },
     {
       "name": "蓝月谷",
-      "value": 3
+      "value": 6
     },
     {
       "name": "建水",
-      "value": 3
+      "value": 6
     },
     {
       "name": "双廊",
-      "value": 2
+      "value": 4
     },
     {
       "name": "喜洲",
-      "value": 2
-    },
-    {
-      "name": "元阳",
-      "value": 1
-    },
-    {
-      "name": "抚仙湖",
-      "value": 1
-    },
-    {
-      "name": "野象谷",
-      "value": 1
-    },
-    {
-      "name": "云南大学",
-      "value": 1
-    },
-    {
-      "name": "梅里雪山",
-      "value": 1
+      "value": 4
     },
     {
       "name": "滇池",
-      "value": 1
+      "value": 3
+    },
+    {
+      "name": "元阳",
+      "value": 2
+    },
+    {
+      "name": "抚仙湖",
+      "value": 2
+    },
+    {
+      "name": "野象谷",
+      "value": 2
+    },
+    {
+      "name": "云南大学",
+      "value": 2
+    },
+    {
+      "name": "梅里雪山",
+      "value": 2
     },
     {
       "name": "斗南",
-      "value": 1
+      "value": 2
     },
     {
       "name": "昆明老街",
-      "value": 1
+      "value": 2
     },
     {
       "name": "普者黑",
-      "value": 1
+      "value": 2
     },
     {
       "name": "西南联大",
-      "value": 1
+      "value": 2
     }
   ],
   "links": [
     {
       "source": "丽江",
       "target": "大理",
-      "count": 11,
-      "lift": 53.33
+      "count": 24,
+      "lift": 60.134
     },
     {
       "source": "大理",
       "target": "洱海",
-      "count": 10,
-      "lift": 92.557
-    },
-    {
-      "source": "丽江",
-      "target": "洱海",
-      "count": 6,
-      "lift": 84.623
-    },
-    {
-      "source": "大理",
-      "target": "苍山",
-      "count": 5,
-      "lift": 101.813
+      "count": 21,
+      "lift": 127.159
     },
     {
       "source": "丽江",
       "target": "香格里拉",
-      "count": 5,
-      "lift": 48.482
+      "count": 12,
+      "lift": 32.608
+    },
+    {
+      "source": "丽江",
+      "target": "洱海",
+      "count": 12,
+      "lift": 96.466
+    },
+    {
+      "source": "大理",
+      "target": "苍山",
+      "count": 10,
+      "lift": 121.104
     },
     {
       "source": "丽江",
       "target": "玉龙雪山",
-      "count": 4,
-      "lift": 103.429
+      "count": 8,
+      "lift": 128.621
     },
     {
       "source": "洱海",
       "target": "苍山",
-      "count": 4,
-      "lift": 236.945
+      "count": 8,
+      "lift": 310.833
     },
     {
       "source": "大理",
       "target": "束河",
-      "count": 3,
-      "lift": 101.813
+      "count": 6,
+      "lift": 108.994
     },
     {
       "source": "大理",
       "target": "玉龙雪山",
-      "count": 3,
-      "lift": 50.906
+      "count": 6,
+      "lift": 72.662
     },
     {
       "source": "洱海",
       "target": "玉龙雪山",
-      "count": 3,
-      "lift": 148.091
+      "count": 6,
+      "lift": 233.125
     },
     {
       "source": "丽江",
       "target": "腾冲",
-      "count": 3,
-      "lift": 58.179
+      "count": 6,
+      "lift": 72.349
     },
     {
       "source": "大理",
       "target": "腾冲",
-      "count": 3,
-      "lift": 38.18
+      "count": 6,
+      "lift": 54.497
+    },
+    {
+      "source": "丽江",
+      "target": "束河",
+      "count": 5,
+      "lift": 120.582
     },
     {
       "source": "丽江",
       "target": "蓝月谷",
-      "count": 2,
-      "lift": 103.429
+      "count": 4,
+      "lift": 128.621
     },
     {
       "source": "大理",
       "target": "蓝月谷",
-      "count": 2,
-      "lift": 67.875
+      "count": 4,
+      "lift": 96.883
     },
     {
       "source": "洱海",
       "target": "蓝月谷",
-      "count": 2,
-      "lift": 197.455
+      "count": 4,
+      "lift": 310.833
     },
     {
       "source": "丽江",
       "target": "泸沽湖",
-      "count": 2,
-      "lift": 77.571
+      "count": 4,
+      "lift": 96.466
     },
     {
       "source": "丽江",
       "target": "苍山",
-      "count": 2,
-      "lift": 62.057
+      "count": 4,
+      "lift": 64.31
     },
     {
       "source": "大理",
       "target": "香格里拉",
-      "count": 2,
-      "lift": 12.727
+      "count": 4,
+      "lift": 8.187
     },
     {
       "source": "洱海",
       "target": "香格里拉",
-      "count": 2,
-      "lift": 37.023
+      "count": 4,
+      "lift": 26.268
     },
     {
       "source": "玉龙雪山",
       "target": "香格里拉",
-      "count": 2,
-      "lift": 67.875
+      "count": 4,
+      "lift": 52.535
     },
     {
       "source": "苍山",
       "target": "香格里拉",
-      "count": 2,
-      "lift": 81.45
+      "count": 4,
+      "lift": 52.535
     },
     {
       "source": "玉龙雪山",
       "target": "蓝月谷",
-      "count": 2,
-      "lift": 362.0
-    },
-    {
-      "source": "丽江",
-      "target": "束河",
-      "count": 2,
-      "lift": 103.429
+      "count": 4,
+      "lift": 621.667
     },
     {
       "source": "双廊",
       "target": "喜洲",
-      "count": 2,
-      "lift": 1629.0
+      "count": 4,
+      "lift": 2797.5
     },
     {
       "source": "双廊",
       "target": "大理",
-      "count": 2,
-      "lift": 101.812
+      "count": 4,
+      "lift": 145.325
     },
     {
       "source": "双廊",
       "target": "洱海",
-      "count": 2,
-      "lift": 296.182
+      "count": 4,
+      "lift": 466.25
     },
     {
       "source": "喜洲",
       "target": "大理",
-      "count": 2,
-      "lift": 101.812
+      "count": 4,
+      "lift": 145.325
     },
     {
       "source": "喜洲",
       "target": "洱海",
-      "count": 2,
-      "lift": 296.182
+      "count": 4,
+      "lift": 466.25
     },
     {
       "source": "束河",
       "target": "洱海",
+      "count": 4,
+      "lift": 233.125
+    },
+    {
+      "source": "元阳",
+      "target": "建水",
       "count": 2,
-      "lift": 197.455
+      "lift": 1865.0
+    },
+    {
+      "source": "元阳",
+      "target": "抚仙湖",
+      "count": 2,
+      "lift": 5595.0
+    },
+    {
+      "source": "建水",
+      "target": "抚仙湖",
+      "count": 2,
+      "lift": 1865.0
+    },
+    {
+      "source": "西双版纳",
+      "target": "野象谷",
+      "count": 2,
+      "lift": 860.769
+    },
+    {
+      "source": "云南大学",
+      "target": "翠湖",
+      "count": 2,
+      "lift": 486.522
+    },
+    {
+      "source": "丽江",
+      "target": "梅里雪山",
+      "count": 2,
+      "lift": 192.931
+    },
+    {
+      "source": "丽江",
+      "target": "西双版纳",
+      "count": 2,
+      "lift": 29.682
+    },
+    {
+      "source": "大理",
+      "target": "梅里雪山",
+      "count": 2,
+      "lift": 145.325
+    },
+    {
+      "source": "大理",
+      "target": "西双版纳",
+      "count": 2,
+      "lift": 22.358
+    },
+    {
+      "source": "梅里雪山",
+      "target": "洱海",
+      "count": 2,
+      "lift": 466.25
+    },
+    {
+      "source": "梅里雪山",
+      "target": "玉龙雪山",
+      "count": 2,
+      "lift": 932.5
+    },
+    {
+      "source": "梅里雪山",
+      "target": "腾冲",
+      "count": 2,
+      "lift": 699.375
+    },
+    {
+      "source": "梅里雪山",
+      "target": "苍山",
+      "count": 2,
+      "lift": 932.5
+    },
+    {
+      "source": "梅里雪山",
+      "target": "西双版纳",
+      "count": 2,
+      "lift": 860.769
+    },
+    {
+      "source": "梅里雪山",
+      "target": "香格里拉",
+      "count": 2,
+      "lift": 157.606
+    },
+    {
+      "source": "洱海",
+      "target": "腾冲",
+      "count": 2,
+      "lift": 58.281
+    },
+    {
+      "source": "洱海",
+      "target": "西双版纳",
+      "count": 2,
+      "lift": 71.731
+    },
+    {
+      "source": "玉龙雪山",
+      "target": "腾冲",
+      "count": 2,
+      "lift": 116.562
+    },
+    {
+      "source": "玉龙雪山",
+      "target": "苍山",
+      "count": 2,
+      "lift": 155.417
+    },
+    {
+      "source": "玉龙雪山",
+      "target": "西双版纳",
+      "count": 2,
+      "lift": 143.462
+    },
+    {
+      "source": "腾冲",
+      "target": "苍山",
+      "count": 2,
+      "lift": 116.562
+    },
+    {
+      "source": "腾冲",
+      "target": "西双版纳",
+      "count": 2,
+      "lift": 107.596
+    },
+    {
+      "source": "腾冲",
+      "target": "香格里拉",
+      "count": 2,
+      "lift": 19.701
+    },
+    {
+      "source": "苍山",
+      "target": "西双版纳",
+      "count": 2,
+      "lift": 143.462
+    },
+    {
+      "source": "西双版纳",
+      "target": "香格里拉",
+      "count": 2,
+      "lift": 24.247
+    },
+    {
+      "source": "石林",
+      "target": "香格里拉",
+      "count": 2,
+      "lift": 17.512
+    },
+    {
+      "source": "丽江",
+      "target": "双廊",
+      "count": 2,
+      "lift": 96.466
+    },
+    {
+      "source": "丽江",
+      "target": "喜洲",
+      "count": 2,
+      "lift": 96.466
+    },
+    {
+      "source": "丽江",
+      "target": "斗南",
+      "count": 2,
+      "lift": 192.931
+    },
+    {
+      "source": "丽江",
+      "target": "昆明老街",
+      "count": 2,
+      "lift": 192.931
+    },
+    {
+      "source": "丽江",
+      "target": "翠湖",
+      "count": 2,
+      "lift": 16.777
     }
   ]
 }

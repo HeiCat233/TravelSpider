@@ -93,7 +93,15 @@ async function loadJSON(name) {
       label: { color: theme.text, fontSize: 11, formatter: "{b} {d}%" },
       itemStyle: { borderColor: "#17212b", borderWidth: 2 }, color: theme.palette }],
   });
-  if (q.source_counts) donut("d-source", Object.entries(q.source_counts).map(([name, value]) => ({ name, value })));
+  if (q.source_counts) {
+    const SRC = {
+      ChnSentiCorp_htl_all: "酒店评论 ChnSentiCorp",
+      trip_cn_sample_2026: "携程酒店评论",
+      xiaohongshu: "小红书笔记",
+      xiaohongshu_yn: "小红书云南笔记",
+    };
+    donut("d-source", Object.entries(q.source_counts).map(([name, value]) => ({ name: SRC[name] || name, value })));
+  }
   if (q.category_counts) {
     const CAT = { food: "美食", travel: "旅行" };
     donut("d-category", Object.entries(q.category_counts).map(([name, value]) => ({ name: CAT[name] || name, value })));

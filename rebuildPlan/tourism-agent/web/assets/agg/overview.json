@@ -1,16 +1,25 @@
 {
-  "total": 3258,
-  "avg_rating": null,
-  "rated_count": 0,
+  "total": 11190,
+  "avg_rating": 3.991,
+  "rated_count": 7820,
   "rating_buckets": {
-    "未评分": 3258
+    "4.0-4.5": 1727,
+    "4.5-5": 4002,
+    "1.0-2.0": 629,
+    "2.0-3.0": 727,
+    "3.0-4.0": 735,
+    "未评分": 3370
   },
   "source_counts": {
-    "xiaohongshu": 3258
+    "ChnSentiCorp_htl_all": 7221,
+    "trip_cn_sample_2026": 599,
+    "xiaohongshu": 3258,
+    "xiaohongshu_yn": 112
   },
   "category_counts": {
-    "food": 1886,
-    "travel": 1372
+    "酒店": 7820,
+    "food": 1902,
+    "travel": 1468
   },
   "monthly": [
     {
@@ -167,7 +176,7 @@
     },
     {
       "month": "2024-10",
-      "count": 21
+      "count": 22
     },
     {
       "month": "2024-11",
@@ -179,103 +188,111 @@
     },
     {
       "month": "2025-01",
-      "count": 24
+      "count": 372
     },
     {
       "month": "2025-02",
-      "count": 16
+      "count": 366
     },
     {
       "month": "2025-03",
-      "count": 40
+      "count": 370
     },
     {
       "month": "2025-04",
-      "count": 32
+      "count": 334
     },
     {
       "month": "2025-05",
-      "count": 30
+      "count": 366
     },
     {
       "month": "2025-06",
-      "count": 53
+      "count": 373
     },
     {
       "month": "2025-07",
-      "count": 55
+      "count": 407
     },
     {
       "month": "2025-08",
-      "count": 54
+      "count": 407
     },
     {
       "month": "2025-09",
-      "count": 70
+      "count": 369
     },
     {
       "month": "2025-10",
-      "count": 72
+      "count": 436
     },
     {
       "month": "2025-11",
-      "count": 65
+      "count": 398
     },
     {
       "month": "2025-12",
-      "count": 71
+      "count": 429
     },
     {
       "month": "2026-01",
-      "count": 96
+      "count": 419
     },
     {
       "month": "2026-02",
-      "count": 64
+      "count": 405
     },
     {
       "month": "2026-03",
-      "count": 203
+      "count": 535
     },
     {
       "month": "2026-04",
-      "count": 234
+      "count": 590
     },
     {
       "month": "2026-05",
-      "count": 253
+      "count": 608
     },
     {
       "month": "2026-06",
-      "count": 271
+      "count": 629
     },
     {
       "month": "2026-07",
-      "count": 442
+      "count": 800
     },
     {
       "month": "2026-08",
-      "count": 652
+      "count": 1015
     },
     {
       "month": "2026-09",
-      "count": 255
+      "count": 607
+    },
+    {
+      "month": "2026-10",
+      "count": 367
+    },
+    {
+      "month": "2026-11",
+      "count": 381
     }
   ],
-  "poi_count": 21,
-  "avg_text_len": 349.1,
-  "p90_text_len": 832,
+  "poi_count": 23,
+  "avg_text_len": 186.2,
+  "p90_text_len": 454,
   "length_buckets": {
-    "300-600": 775,
-    "600-1000": 520,
-    "100-300": 1406,
-    ">=1000": 93,
-    "<100": 464
+    "<100": 5176,
+    "100-300": 4051,
+    "300-600": 1300,
+    "600-1000": 548,
+    ">=1000": 115
   },
-  "months_count": 62,
-  "province_count": 48,
+  "months_count": 64,
+  "province_count": 72,
   "peak_month": {
     "month": "2026-08",
-    "count": 652
+    "count": 1015
   }
 }

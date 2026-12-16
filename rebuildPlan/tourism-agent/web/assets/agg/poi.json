@@ -3,65 +3,92 @@
     {
       "poi": "大理",
       "name": "大理",
-      "count": 23,
+      "count": 37,
       "avg_rating": null,
       "district": "未知",
       "category": "food",
-      "share": 0.0071
-    },
-    {
-      "poi": "西山",
-      "name": "西山",
-      "count": 15,
-      "avg_rating": null,
-      "district": "未知",
-      "category": "food",
-      "share": 0.0046
+      "share": 0.0033
     },
     {
       "poi": "香格里拉",
       "name": "香格里拉",
-      "count": 12,
+      "count": 27,
       "avg_rating": null,
       "district": "未知",
       "category": "food",
-      "share": 0.0037
+      "share": 0.0024
+    },
+    {
+      "poi": "西山",
+      "name": "西山",
+      "count": 20,
+      "avg_rating": null,
+      "district": "未知",
+      "category": "food",
+      "share": 0.0018
     },
     {
       "poi": "丽江",
       "name": "丽江",
-      "count": 9,
+      "count": 17,
       "avg_rating": null,
       "district": "湖北",
       "category": "food",
-      "share": 0.0028
+      "share": 0.0015
     },
     {
       "poi": "翠湖",
       "name": "翠湖",
-      "count": 9,
+      "count": 17,
       "avg_rating": null,
       "district": "湖南",
       "category": "travel",
-      "share": 0.0028
+      "share": 0.0015
     },
     {
       "poi": "石林",
       "name": "石林",
-      "count": 8,
+      "count": 16,
       "avg_rating": null,
       "district": "广东",
       "category": "travel",
-      "share": 0.0025
+      "share": 0.0014
     },
     {
       "poi": "腾冲",
       "name": "腾冲",
-      "count": 8,
+      "count": 16,
       "avg_rating": null,
       "district": "广西",
       "category": "travel",
-      "share": 0.0025
+      "share": 0.0014
+    },
+    {
+      "poi": "西双版纳",
+      "name": "西双版纳",
+      "count": 10,
+      "avg_rating": null,
+      "district": "湖北",
+      "category": "food",
+      "share": 0.0009
+    },
+    {
+      "poi": "洱海",
+      "name": "洱海",
+      "count": 9,
+      "avg_rating": null,
+      "district": "辽宁",
+      "category": "food",
+      "share": 0.0008
+    },
+    {
+      "poi": "泸沽湖",
+      "name": "泸沽湖",
+      "count": 8,
+      "avg_rating": null,
+      "district": "云南",
+      "category": "travel",
+      "share": 0.0007
     },
     {
       "poi": "昆明植物园",
@@ -70,61 +97,61 @@
       "avg_rating": null,
       "district": "澳大利亚",
       "category": "travel",
-      "share": 0.0021
-    },
-    {
-      "poi": "西双版纳",
-      "name": "西双版纳",
-      "count": 4,
-      "avg_rating": null,
-      "district": "湖北",
-      "category": "food",
-      "share": 0.0012
-    },
-    {
-      "poi": "泸沽湖",
-      "name": "泸沽湖",
-      "count": 4,
-      "avg_rating": null,
-      "district": "云南",
-      "category": "travel",
-      "share": 0.0012
-    },
-    {
-      "poi": "洱海",
-      "name": "洱海",
-      "count": 3,
-      "avg_rating": null,
-      "district": "辽宁",
-      "category": "food",
-      "share": 0.0009
+      "share": 0.0006
     },
     {
       "poi": "玉龙雪山",
       "name": "玉龙雪山",
-      "count": 3,
+      "count": 7,
       "avg_rating": null,
       "district": "广东",
       "category": "travel",
-      "share": 0.0009
+      "share": 0.0006
     },
     {
       "poi": "梅里雪山",
       "name": "梅里雪山",
-      "count": 3,
+      "count": 5,
       "avg_rating": null,
       "district": "未知",
       "category": "travel",
-      "share": 0.0009
+      "share": 0.0004
+    },
+    {
+      "poi": "建水",
+      "name": "建水",
+      "count": 4,
+      "avg_rating": null,
+      "district": "浙江",
+      "category": "travel",
+      "share": 0.0004
     },
     {
       "poi": "云南大学",
       "name": "云南大学",
-      "count": 2,
+      "count": 3,
       "avg_rating": null,
       "district": "上海",
       "category": "food",
-      "share": 0.0006
+      "share": 0.0003
+    },
+    {
+      "poi": "苍山",
+      "name": "苍山",
+      "count": 3,
+      "avg_rating": null,
+      "district": "云南",
+      "category": "food",
+      "share": 0.0003
+    },
+    {
+      "poi": "束河",
+      "name": "束河",
+      "count": 2,
+      "avg_rating": null,
+      "district": "浙江",
+      "category": "food",
+      "share": 0.0002
     },
     {
       "poi": "云南省博物馆",
@@ -133,34 +160,16 @@
       "avg_rating": null,
       "district": "辽宁",
       "category": "travel",
-      "share": 0.0006
+      "share": 0.0002
     },
     {
-      "poi": "建水",
-      "name": "建水",
+      "poi": "普者黑",
+      "name": "普者黑",
       "count": 2,
       "avg_rating": null,
-      "district": "浙江",
+      "district": "广东",
       "category": "travel",
-      "share": 0.0006
-    },
-    {
-      "poi": "束河",
-      "name": "束河",
-      "count": 1,
-      "avg_rating": null,
-      "district": "浙江",
-      "category": "food",
-      "share": 0.0003
-    },
-    {
-      "poi": "苍山",
-      "name": "苍山",
-      "count": 1,
-      "avg_rating": null,
-      "district": "云南",
-      "category": "food",
-      "share": 0.0003
+      "share": 0.0002
     },
     {
       "poi": "元阳",
@@ -169,7 +178,7 @@
       "avg_rating": null,
       "district": "江苏",
       "category": "travel",
-      "share": 0.0003
+      "share": 0.0001
     },
     {
       "poi": "滇池",
@@ -178,16 +187,25 @@
       "avg_rating": null,
       "district": "湖南",
       "category": "travel",
-      "share": 0.0003
+      "share": 0.0001
     },
     {
-      "poi": "普者黑",
-      "name": "普者黑",
+      "poi": "抚仙湖",
+      "name": "抚仙湖",
       "count": 1,
       "avg_rating": null,
-      "district": "广东",
+      "district": "Jiangsu",
       "category": "travel",
-      "share": 0.0003
+      "share": 0.0001
+    },
+    {
+      "poi": "双廊",
+      "name": "双廊",
+      "count": 1,
+      "avg_rating": null,
+      "district": "Yunnan",
+      "category": "travel",
+      "share": 0.0001
     }
   ]
 }

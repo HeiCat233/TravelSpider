@@ -88,7 +88,8 @@ def build_overview(reviews: list[Review]) -> dict:
 def build_district(reviews: list[Review]) -> dict:
     grouped: dict[str, dict] = defaultdict(lambda: {"count": 0, "sum": 0.0, "rated": 0})
     for review in reviews:
-        district = review.district or "未标注"
+        # 空值统一归「未知」，前端客源地榜会过滤掉，避免把酒店评论的行政区混进客源地
+        district = (review.district or "").strip() or "未知"
         item = grouped[district]
         item["count"] += 1
         if review.rating is not None:
